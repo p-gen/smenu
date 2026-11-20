@@ -337,7 +337,7 @@ smenu_SOURCES = smenu.c smenu.h list.c list.h xmalloc.c xmalloc.h \
 
 dist_man_MANS = smenu.1
 EXTRA_DIST = ChangeLog build.sh version COPYRIGHT LICENSE README.rst \
-		examples build-aux tests FAQ
+		examples build-aux tests FAQ smenu.spec
 
 index_demo_SOURCES = index_demo.c index.c index.h utf8.c utf8.h list.c list.h \
                      xmalloc.c xmalloc.h
