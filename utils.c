@@ -58,14 +58,17 @@ interval_comp(void const *a, void const *b)
     /* ia: [...      */
     /* ib:      [... */
     return -1;
+
   if (ia->low > ib->low)
     /* ia:      [... */
     /* ib: [...      */
     return 1;
+
   if (ia->high < ib->high)
     /* ia: ...]      */
     /* ib:      ...] */
     return -1;
+
   if (ia->high > ib->high)
     /* ia:      ...] */
     /* ib: ...]      */
@@ -126,6 +129,7 @@ optimize_an_interval_list(ll_t *list)
       /* ''''''''''''''''''''''''''''''' */
       if (data2->high >= data1->high)
         data1->high = data2->high;
+
       ll_delete(list, node2);
       free(data2);
       node2 = node1->next;
@@ -246,6 +250,7 @@ void
 rtrim(char *str, const char *trim_str, size_t min)
 {
   size_t len = strlen(str);
+
   while (len > min && strchr(trim_str, str[len - 1]))
     str[--len] = '\0';
 }
@@ -274,6 +279,7 @@ my_strcasecmp(const char *str1, const char *str2)
     else
       break;
   }
+
   return retval;
 #endif
 }
@@ -391,6 +397,7 @@ strrep(char *s, const char c1, const char c2)
     {
       if (*s == c1)
         *s = c2;
+
       s++;
     }
 }
@@ -443,6 +450,7 @@ hexdump(const char *buf, FILE *fp, const char *prefix, size_t size)
   l      = strlen(prefix);
 
   memset(d, '\0', 17);
+
   for (b = 0; b < size; b++)
   {
 
@@ -451,14 +459,18 @@ hexdump(const char *buf, FILE *fp, const char *prefix, size_t size)
     if ((b % 16) == 0)
     {
       o = l + 7;
+
       if (o > mo)
         mo = o;
+
       fprintf(fp, "%s: %04x:", prefix, b);
     }
 
     o += 3;
+
     if (o > mo)
       mo = o;
+
     fprintf(fp, " %02x", (unsigned char)buf[b]);
 
     if ((b % 16) == 15)
@@ -470,15 +482,18 @@ hexdump(const char *buf, FILE *fp, const char *prefix, size_t size)
       fprintf(fp, "\n");
     }
   }
+
   if ((b % 16) != 0)
   {
     for (unsigned int i = 0; i < mo - o; i++)
       fprintf(fp, "%c", ' ');
 
     fprintf(fp, " |%s", d);
+
     if (mo > o)
       for (unsigned int i = 0; i < 16 - strlen((char *)d); i++)
         fprintf(fp, "%c", ' ');
+
     fprintf(fp, "%c", '|');
     memset(d, '\0', 17);
     fprintf(fp, "\n");
@@ -529,6 +544,7 @@ is_in_foreground_process_group(void)
   int fd, fg;
 
   fd = open_safe("/dev/tty", O_RDONLY);
+
   if (fd < 0)
     return 0;
 
@@ -550,8 +566,10 @@ isempty_non_utf8(const unsigned char *s)
   {
     if (*s != ' ' && *s != '\t')
       return 0;
+
     s++;
   }
+
   return 1;
 }
 
@@ -581,24 +599,29 @@ isempty_utf8(const unsigned char *s)
       /* c2 a0: U+00A0 NO-BREAK SPACE */
       /* """""""""""""""""""""""""""" */
       case 0xc2:
+
         if (s[1] == 0x85 || s[1] == 0xa0)
         {
           s += 2;
           continue;
         }
+
         break;
 
       /* e1 9a 80: U+1680 OGHAM SPACE MARK */
       /* """"""""""""""""""""""""""""""""" */
       case 0xe1:
+
         if (s[1] == 0x9a && s[2] == 0x80)
         {
           s += 3;
           continue;
         }
+
         break;
 
       case 0xe2:
+
         if (s[1] == 0x80)
         {
           /* e2 80 80..8a: U+2000..U+200a */
@@ -620,16 +643,19 @@ isempty_utf8(const unsigned char *s)
           s += 3;
           continue;
         }
+
         break;
 
       /* e3 80 80: U+3000 IDEOGRAPHIC SPACE */
       /* """""""""""""""""""""""""""""""""" */
       case 0xe3:
+
         if (s[1] == 0x80 && s[2] == 0x80)
         {
           s += 3;
           continue;
         }
+
         break;
     }
 
@@ -652,6 +678,7 @@ sanitize(char *s, char substitute)
   size_t len;
 
   len = strlen(s);
+
   while (*p)
   {
     int n;

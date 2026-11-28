@@ -559,8 +559,10 @@ utf8_offset(char const *s, size_t n)
     {
       (void)(((s[++i] & 0xc0) != 0x80) || ((s[++i] & 0xc0) != 0x80) || ++i);
     }
+
     n--;
   }
+
   return i;
 }
 
@@ -662,6 +664,7 @@ utf8_validate(unsigned char *s)
     else
       return (char *)s;
   }
+
   /* clang-format on */
 
   return NULL;
@@ -690,6 +693,7 @@ utf8_strlen(const char *str)
 
     ret++;
   }
+
   return ret;
 }
 
@@ -711,6 +715,7 @@ utf8_strhead(char *d, char const *s, long n, long *pos)
     d[i] = s[i];
     i++;
     j++;
+
     while (s[i] && (s[i] & 0xC0) == 0x80)
     {
       d[i] = s[i];
@@ -954,6 +959,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa9 && s[2] <= 0xad)))
           return 0;
       }
+
       if (s[1] == 0xa1)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x98) || s[2] >= 0x9c))
@@ -962,6 +968,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x99 && s[2] <= 0x9b))
           return 0;
       }
+
       if (s[1] == 0xa2)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8f) || (s[2] >= 0x92 && s[2] <= 0x96)
@@ -971,6 +978,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x90 && s[2] <= 0x91) || (s[2] >= 0x97 && s[2] <= 0x9f)))
           return 0;
       }
+
       if (s[1] == 0xa3)
       {
         if ((s[2] >= 0x80 && s[2] <= 0x89))
@@ -979,6 +987,7 @@ utf8_width(const unsigned char *s)
         if (s[2] >= 0x8a)
           return 0;
       }
+
       if (s[1] == 0xa4)
       {
         if (((s[2] >= 0x83 && s[2] <= 0xb9) || s[2] == 0xbb || s[2] >= 0xbd))
@@ -987,6 +996,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x82) || s[2] == 0xba || s[2] == 0xbc))
           return 0;
       }
+
       if (s[1] == 0xa5)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x89 && s[2] <= 0x8c)
@@ -999,6 +1009,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3)))
           return 0;
       }
+
       if (s[1] == 0xa6)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x82 && s[2] <= 0xbb) || s[2] >= 0xbd))
@@ -1007,6 +1018,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x81 || s[2] == 0xbc))
           return 0;
       }
+
       if (s[1] == 0xa7)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x85 && s[2] <= 0x8c)
@@ -1018,6 +1030,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3) || s[2] == 0xbe))
           return 0;
       }
+
       if ((s[1] == 0xa8 || s[1] == 0xaa))
       {
         if ((s[2] == 0x80 || (s[2] >= 0x83 && s[2] <= 0xbb) || s[2] >= 0xbd))
@@ -1026,6 +1039,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x81 && s[2] <= 0x82) || s[2] == 0xbc))
           return 0;
       }
+
       if (s[1] == 0xa9)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x83 && s[2] <= 0x86)
@@ -1039,6 +1053,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb0 && s[2] <= 0xb1) || s[2] == 0xb5))
           return 0;
       }
+
       if (s[1] == 0xab)
       {
         if ((s[2] == 0x80 || s[2] == 0x86 || (s[2] >= 0x89 && s[2] <= 0x8c)
@@ -1050,6 +1065,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0x8d || (s[2] >= 0xa2 && s[2] <= 0xa3) || s[2] >= 0xba))
           return 0;
       }
+
       if ((s[1] == 0xac || s[1] == 0xb2))
       {
         if ((s[2] == 0x80 || (s[2] >= 0x82 && s[2] <= 0xbb)
@@ -1059,6 +1075,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x81 || s[2] == 0xbc || s[2] == 0xbf))
           return 0;
       }
+
       if (s[1] == 0xad)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x85 && s[2] <= 0x8c)
@@ -1071,6 +1088,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3)))
           return 0;
       }
+
       if (s[1] == 0xae)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x81) || s[2] >= 0x83))
@@ -1079,6 +1097,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0x82)
           return 0;
       }
+
       if (s[1] == 0xaf)
       {
         if (((s[2] >= 0x81 && s[2] <= 0x8c) || s[2] >= 0x8e))
@@ -1087,6 +1106,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x80 || s[2] == 0x8d))
           return 0;
       }
+
       if (s[1] == 0xb0)
       {
         if (((s[2] >= 0x81 && s[2] <= 0x83) || (s[2] >= 0x85 && s[2] <= 0xbb)
@@ -1096,6 +1116,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x80 || s[2] == 0x84 || s[2] == 0xbc || s[2] >= 0xbe))
           return 0;
       }
+
       if (s[1] == 0xb1)
       {
         if (((s[2] >= 0x81 && s[2] <= 0x85) || s[2] == 0x89
@@ -1108,6 +1129,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3)))
           return 0;
       }
+
       if (s[1] == 0xb3)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x85) || (s[2] >= 0x87 && s[2] <= 0x8b)
@@ -1118,6 +1140,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3)))
           return 0;
       }
+
       if (s[1] == 0xb4)
       {
         if (((s[2] >= 0x82 && s[2] <= 0xba) || s[2] >= 0xbd))
@@ -1126,6 +1149,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x81) || (s[2] >= 0xbb && s[2] <= 0xbc)))
           return 0;
       }
+
       if (s[1] == 0xb5)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x85 && s[2] <= 0x8c)
@@ -1136,6 +1160,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa2 && s[2] <= 0xa3)))
           return 0;
       }
+
       if (s[1] == 0xb6)
       {
         if ((s[2] == 0x80 || s[2] >= 0x82))
@@ -1144,6 +1169,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0x81)
           return 0;
       }
+
       if (s[1] == 0xb7)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x89) || (s[2] >= 0x8b && s[2] <= 0x91)
@@ -1153,6 +1179,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x8a || (s[2] >= 0x92 && s[2] <= 0x94) || s[2] == 0x96))
           return 0;
       }
+
       if (s[1] == 0xb8)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xb0) || (s[2] >= 0xb2 && s[2] <= 0xb3)
@@ -1162,6 +1189,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0xb1 || (s[2] >= 0xb4 && s[2] <= 0xba)))
           return 0;
       }
+
       if (s[1] == 0xb9)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x86) || s[2] >= 0x8f))
@@ -1170,6 +1198,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x87 && s[2] <= 0x8e))
           return 0;
       }
+
       if (s[1] == 0xba)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xb0) || (s[2] >= 0xb2 && s[2] <= 0xb3)
@@ -1179,6 +1208,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0xb1 || (s[2] >= 0xb4 && s[2] <= 0xbc)))
           return 0;
       }
+
       if (s[1] == 0xbb)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x87) || s[2] >= 0x8f))
@@ -1187,6 +1217,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x88 && s[2] <= 0x8e))
           return 0;
       }
+
       if (s[1] == 0xbc)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x97) || (s[2] >= 0x9a && s[2] <= 0xb4)
@@ -1197,6 +1228,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0xb9))
           return 0;
       }
+
       if (s[1] == 0xbd)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xb0) || s[2] == 0xbf))
@@ -1205,6 +1237,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xb1 && s[2] <= 0xbe))
           return 0;
       }
+
       if (s[1] == 0xbe)
       {
         if ((s[2] == 0x85 || (s[2] >= 0x88 && s[2] <= 0x8c) || s[2] == 0x98
@@ -1216,6 +1249,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0x99 && s[2] <= 0xbc)))
           return 0;
       }
+
       if (s[1] == 0xbf)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x85) || s[2] >= 0x87))
@@ -1247,6 +1281,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xbd && s[2] <= 0xbe)))
           return 0;
       }
+
       if (s[1] == 0x81)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x97) || (s[2] >= 0x9a && s[2] <= 0x9d)
@@ -1257,6 +1292,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb1 && s[2] <= 0xb4)))
           return 0;
       }
+
       if (s[1] == 0x82)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x81) || (s[2] >= 0x83 && s[2] <= 0x84)
@@ -1268,6 +1304,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0x9d))
           return 0;
       }
+
       if (s[1] == 0x84)
         return 2;
 
@@ -1279,6 +1316,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x80 && s[2] <= 0x9f))
           return 2;
       }
+
       if (s[1] == 0x8d)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9c) || s[2] >= 0xa0))
@@ -1287,6 +1325,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x9d && s[2] <= 0x9f))
           return 0;
       }
+
       if (s[1] == 0x9c)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x91) || (s[2] >= 0x95 && s[2] <= 0xb1)
@@ -1296,6 +1335,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x92 && s[2] <= 0x94) || (s[2] >= 0xb2 && s[2] <= 0xb3)))
           return 0;
       }
+
       if (s[1] == 0x9d)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x91) || (s[2] >= 0x94 && s[2] <= 0xb1)
@@ -1305,6 +1345,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x92 && s[2] <= 0x93) || (s[2] >= 0xb2 && s[2] <= 0xb3)))
           return 0;
       }
+
       if (s[1] == 0x9e)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xb3) || s[2] == 0xb6 || s[2] >= 0xbe))
@@ -1313,6 +1354,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0xb4 && s[2] <= 0xb5) || (s[2] >= 0xb7 && s[2] <= 0xbd)))
           return 0;
       }
+
       if (s[1] == 0x9f)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x85) || (s[2] >= 0x87 && s[2] <= 0x88)
@@ -1322,6 +1364,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x86 || (s[2] >= 0x89 && s[2] <= 0x93) || s[2] == 0x9d))
           return 0;
       }
+
       if (s[1] == 0xa0)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8a) || s[2] >= 0x90))
@@ -1330,6 +1373,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x8b && s[2] <= 0x8f))
           return 0;
       }
+
       if (s[1] == 0xa2)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x84) || (s[2] >= 0x87 && s[2] <= 0xa8)
@@ -1339,6 +1383,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x85 && s[2] <= 0x86) || s[2] == 0xa9))
           return 0;
       }
+
       if (s[1] == 0xa4)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9f) || (s[2] >= 0xa3 && s[2] <= 0xa6)
@@ -1350,6 +1395,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0xb2 || (s[2] >= 0xb9 && s[2] <= 0xbb)))
           return 0;
       }
+
       if (s[1] == 0xa8)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x96) || (s[2] >= 0x99 && s[2] <= 0x9a)
@@ -1359,6 +1405,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x97 && s[2] <= 0x98) || s[2] == 0x9b))
           return 0;
       }
+
       if (s[1] == 0xa9)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x95) || s[2] == 0x97 || s[2] == 0x9f
@@ -1372,6 +1419,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb3 && s[2] <= 0xbc) || s[2] == 0xbf))
           return 0;
       }
+
       if (s[1] == 0xaa)
       {
         if ((s[2] >= 0x80 && s[2] <= 0xaf))
@@ -1380,6 +1428,7 @@ utf8_width(const unsigned char *s)
         if (s[2] >= 0xb0)
           return 0;
       }
+
       if (s[1] == 0xab)
       {
         if (s[2] >= 0xb1)
@@ -1388,6 +1437,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x80 && s[2] <= 0xb0))
           return 0;
       }
+
       if (s[1] == 0xac)
       {
         if (((s[2] >= 0x84 && s[2] <= 0xb3) || s[2] == 0xb5 || s[2] == 0xbb
@@ -1398,6 +1448,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb6 && s[2] <= 0xba) || s[2] == 0xbc))
           return 0;
       }
+
       if (s[1] == 0xad)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x81) || (s[2] >= 0x83 && s[2] <= 0xaa)
@@ -1407,6 +1458,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x82 || (s[2] >= 0xab && s[2] <= 0xb3)))
           return 0;
       }
+
       if (s[1] == 0xae)
       {
         if (((s[2] >= 0x82 && s[2] <= 0xa1) || (s[2] >= 0xa6 && s[2] <= 0xa7)
@@ -1418,6 +1470,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xab && s[2] <= 0xad)))
           return 0;
       }
+
       if (s[1] == 0xaf)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa5) || s[2] == 0xa7
@@ -1428,6 +1481,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xaf && s[2] <= 0xb1)))
           return 0;
       }
+
       if (s[1] == 0xb0)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xab) || (s[2] >= 0xb4 && s[2] <= 0xb5)
@@ -1437,6 +1491,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0xac && s[2] <= 0xb3) || (s[2] >= 0xb6 && s[2] <= 0xb7)))
           return 0;
       }
+
       if (s[1] == 0xb3)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8f) || s[2] == 0x93 || s[2] == 0xa1
@@ -1449,6 +1504,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb8 && s[2] <= 0xb9)))
           return 0;
       }
+
       if (s[1] == 0xb7)
         return 0;
     }
@@ -1475,6 +1531,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x8b && s[2] <= 0x8f) || (s[2] >= 0xaa && s[2] <= 0xae)))
           return 0;
       }
+
       if (s[1] == 0x81)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9f) || s[2] == 0xa5 || s[2] >= 0xb0))
@@ -1483,6 +1540,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0xa0 && s[2] <= 0xa4) || (s[2] >= 0xa6 && s[2] <= 0xaf)))
           return 0;
       }
+
       if (s[1] == 0x83)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8f) || s[2] >= 0xb1))
@@ -1491,6 +1549,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x90 && s[2] <= 0xb0))
           return 0;
       }
+
       if (s[1] == 0x8c)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x99) || (s[2] >= 0x9c && s[2] <= 0xa8)
@@ -1500,6 +1559,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x9a && s[2] <= 0x9b) || (s[2] >= 0xa9 && s[2] <= 0xaa)))
           return 2;
       }
+
       if (s[1] == 0x8f)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa8) || (s[2] >= 0xad && s[2] <= 0xaf)
@@ -1509,6 +1569,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0xa9 && s[2] <= 0xac) || s[2] == 0xb0 || s[2] == 0xb3))
           return 2;
       }
+
       if (s[1] == 0x97)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xbc) || s[2] == 0xbf))
@@ -1517,6 +1578,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xbd && s[2] <= 0xbe))
           return 2;
       }
+
       if (s[1] == 0x98)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x93) || (s[2] >= 0x96 && s[2] <= 0xaf)
@@ -1526,6 +1588,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x94 && s[2] <= 0x95) || (s[2] >= 0xb0 && s[2] <= 0xb7)))
           return 2;
       }
+
       if (s[1] == 0x99)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x87) || (s[2] >= 0x94 && s[2] <= 0xbe)))
@@ -1534,6 +1597,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x88 && s[2] <= 0x93) || s[2] == 0xbf))
           return 2;
       }
+
       if (s[1] == 0x9a)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x89) || (s[2] >= 0x90 && s[2] <= 0x92)
@@ -1546,6 +1610,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xbd && s[2] <= 0xbe)))
           return 2;
       }
+
       if (s[1] == 0x9b)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x83) || (s[2] >= 0x86 && s[2] <= 0x8d)
@@ -1562,6 +1627,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0xba || s[2] == 0xbd))
           return 2;
       }
+
       if (s[1] == 0x9c)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x84) || (s[2] >= 0x86 && s[2] <= 0x89)
@@ -1571,6 +1637,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x85 || (s[2] >= 0x8a && s[2] <= 0x8b) || s[2] == 0xa8))
           return 2;
       }
+
       if (s[1] == 0x9d)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8b) || s[2] == 0x8d
@@ -1581,6 +1648,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0x97))
           return 2;
       }
+
       if (s[1] == 0x9e)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x94) || (s[2] >= 0x98 && s[2] <= 0xaf)
@@ -1590,6 +1658,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x95 && s[2] <= 0x97) || s[2] == 0xb0 || s[2] == 0xbf))
           return 2;
       }
+
       if (s[1] == 0xac)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9a) || s[2] >= 0x9d))
@@ -1598,6 +1667,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x9b && s[2] <= 0x9c))
           return 2;
       }
+
       if (s[1] == 0xad)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8f) || (s[2] >= 0x91 && s[2] <= 0x94)
@@ -1607,6 +1677,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x90 || s[2] == 0x95))
           return 2;
       }
+
       if (s[1] == 0xb3)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xae) || s[2] >= 0xb2))
@@ -1615,6 +1686,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xaf && s[2] <= 0xb1))
           return 0;
       }
+
       if (s[1] == 0xb5)
       {
         if ((s[2] >= 0x80 && s[2] <= 0xbe))
@@ -1623,6 +1695,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0xbf)
           return 0;
       }
+
       if (s[1] == 0xb7)
       {
         if ((s[2] >= 0x80 && s[2] <= 0x9f))
@@ -1631,6 +1704,7 @@ utf8_width(const unsigned char *s)
         if (s[2] >= 0xa0)
           return 0;
       }
+
       if (s[1] == 0xba)
       {
         if (s[2] == 0x9a)
@@ -1639,6 +1713,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x99) || s[2] >= 0x9b))
           return 2;
       }
+
       if (s[1] == 0xbb)
       {
         if (s[2] >= 0xb4)
@@ -1647,6 +1722,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x80 && s[2] <= 0xb3))
           return 2;
       }
+
       if ((s[1] >= 0xbc && s[1] <= 0xbe))
         return 2;
 
@@ -1675,6 +1751,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xaa && s[2] <= 0xad))
           return 0;
       }
+
       if (s[1] == 0x81)
       {
         if (s[2] == 0x80)
@@ -1683,6 +1760,7 @@ utf8_width(const unsigned char *s)
         if (s[2] >= 0x81)
           return 2;
       }
+
       if (s[1] == 0x82)
       {
         if ((s[2] >= 0x97 && s[2] <= 0x98))
@@ -1694,6 +1772,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x99 && s[2] <= 0x9a))
           return 0;
       }
+
       if ((s[1] == 0x83 || s[1] == 0x85 || s[1] >= 0x8a))
         return 2;
 
@@ -1705,6 +1784,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x85 && s[2] <= 0xaf) || s[2] >= 0xb1))
           return 2;
       }
+
       if (s[1] == 0x86)
       {
         if (s[2] == 0x8f)
@@ -1713,6 +1793,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x8e) || s[2] >= 0x90))
           return 2;
       }
+
       if (s[1] == 0x87)
       {
         if ((s[2] >= 0xa6 && s[2] <= 0xae))
@@ -1721,6 +1802,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0xa5) || s[2] >= 0xaf))
           return 2;
       }
+
       if (s[1] == 0x88)
       {
         if (s[2] == 0x9f)
@@ -1729,6 +1811,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x9e) || s[2] >= 0xa0))
           return 2;
       }
+
       if (s[1] == 0x89)
       {
         if ((s[2] >= 0x88 && s[2] <= 0x8f))
@@ -1763,6 +1846,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x80 && s[2] <= 0x8c) || s[2] >= 0x90))
           return 2;
       }
+
       if (s[1] == 0x93)
       {
         if (s[2] >= 0x87)
@@ -1771,6 +1855,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x80 && s[2] <= 0x86))
           return 2;
       }
+
       if (s[1] == 0x99)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xae) || s[2] == 0xb3 || s[2] >= 0xbe))
@@ -1779,6 +1864,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0xaf && s[2] <= 0xb2) || (s[2] >= 0xb4 && s[2] <= 0xbd)))
           return 0;
       }
+
       if (s[1] == 0x9a)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9d) || s[2] >= 0xa0))
@@ -1787,6 +1873,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x9e && s[2] <= 0x9f))
           return 0;
       }
+
       if (s[1] == 0x9b)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xaf) || s[2] >= 0xb2))
@@ -1795,6 +1882,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xb0 && s[2] <= 0xb1))
           return 0;
       }
+
       if (s[1] == 0xa0)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x81) || (s[2] >= 0x83 && s[2] <= 0x85)
@@ -1806,6 +1894,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa5 && s[2] <= 0xa6) || s[2] == 0xac))
           return 0;
       }
+
       if (s[1] == 0xa3)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x83) || (s[2] >= 0x86 && s[2] <= 0x9f)
@@ -1816,6 +1905,7 @@ utf8_width(const unsigned char *s)
              || s[2] == 0xbf))
           return 0;
       }
+
       if (s[1] == 0xa4)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa5) || s[2] >= 0xae))
@@ -1824,6 +1914,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xa6 && s[2] <= 0xad))
           return 0;
       }
+
       if (s[1] == 0xa5)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x86) || (s[2] >= 0x92 && s[2] <= 0x9f)
@@ -1836,6 +1927,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0xa0 && s[2] <= 0xbc))
           return 2;
       }
+
       if (s[1] == 0xa6)
       {
         if (((s[2] >= 0x83 && s[2] <= 0xb2) || (s[2] >= 0xb4 && s[2] <= 0xb5)
@@ -1847,6 +1939,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xbc && s[2] <= 0xbd)))
           return 0;
       }
+
       if (s[1] == 0xa7)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa4) || s[2] >= 0xa6))
@@ -1855,6 +1948,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0xa5)
           return 0;
       }
+
       if (s[1] == 0xa8)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa8) || (s[2] >= 0xaf && s[2] <= 0xb0)
@@ -1865,6 +1959,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb5 && s[2] <= 0xb6)))
           return 0;
       }
+
       if (s[1] == 0xa9)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x82) || (s[2] >= 0x84 && s[2] <= 0x8b)
@@ -1874,6 +1969,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x83 || s[2] == 0x8c || s[2] == 0xbc))
           return 0;
       }
+
       if (s[1] == 0xaa)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xaf) || s[2] == 0xb1
@@ -1885,6 +1981,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xb7 && s[2] <= 0xb8) || s[2] >= 0xbe))
           return 0;
       }
+
       if (s[1] == 0xab)
       {
         if ((s[2] == 0x80 || (s[2] >= 0x82 && s[2] <= 0xab)
@@ -1894,6 +1991,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] == 0x81 || (s[2] >= 0xac && s[2] <= 0xad) || s[2] == 0xb6))
           return 0;
       }
+
       if (s[1] == 0xaf)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xa4) || (s[2] >= 0xa6 && s[2] <= 0xa7)
@@ -1944,6 +2042,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0x9e)
           return 0;
       }
+
       if (s[1] == 0xb8)
       {
         if ((s[2] >= 0x9a && s[2] <= 0x9f))
@@ -1955,6 +2054,7 @@ utf8_width(const unsigned char *s)
         if (((s[2] >= 0x90 && s[2] <= 0x99) || s[2] >= 0xb0))
           return 2;
       }
+
       if (s[1] == 0xb9)
       {
         if ((s[2] == 0x93 || s[2] == 0xa7 || s[2] >= 0xac))
@@ -1964,6 +2064,7 @@ utf8_width(const unsigned char *s)
              || (s[2] >= 0xa8 && s[2] <= 0xab)))
           return 2;
       }
+
       if (s[1] == 0xbb)
       {
         if ((s[2] >= 0x80 && s[2] <= 0xbe))
@@ -1972,6 +2073,7 @@ utf8_width(const unsigned char *s)
         if (s[2] == 0xbf)
           return 0;
       }
+
       if (s[1] == 0xbc)
       {
         if (s[2] == 0x80)
@@ -1980,6 +2082,7 @@ utf8_width(const unsigned char *s)
         if (s[2] >= 0x81)
           return 2;
       }
+
       if (s[1] == 0xbd)
       {
         if (s[2] >= 0xa1)
@@ -1988,6 +2091,7 @@ utf8_width(const unsigned char *s)
         if ((s[2] >= 0x80 && s[2] <= 0xa0))
           return 2;
       }
+
       if (s[1] == 0xbf)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x9f) || (s[2] >= 0xa7 && s[2] <= 0xb8)
@@ -2043,6 +2147,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0xbd)
             return 0;
         }
+
         if (s[2] == 0x8b)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9f) || s[3] >= 0xa1))
@@ -2051,6 +2156,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0xa0)
             return 0;
         }
+
         if (s[2] == 0x8d)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb5) || s[3] >= 0xbb))
@@ -2059,6 +2165,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb6 && s[3] <= 0xba))
             return 0;
         }
+
         if (s[2] == 0xa8)
         {
           if ((s[3] == 0x80 || s[3] == 0x84 || (s[3] >= 0x87 && s[3] <= 0x8b)
@@ -2071,6 +2178,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb8 && s[3] <= 0xba) || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0xab)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xa4) || s[3] >= 0xa7))
@@ -2079,6 +2187,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xa5 && s[3] <= 0xa6))
             return 0;
         }
+
         if (s[2] == 0xb4)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xa3) || s[3] >= 0xa8))
@@ -2087,6 +2196,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xa4 && s[3] <= 0xa7))
             return 0;
         }
+
         if (s[2] == 0xb5)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xa8) || s[3] >= 0xae))
@@ -2095,6 +2205,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xa9 && s[3] <= 0xad))
             return 0;
         }
+
         if (s[2] == 0xba)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaa) || s[3] >= 0xad))
@@ -2103,6 +2214,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xab && s[3] <= 0xac))
             return 0;
         }
+
         if (s[2] == 0xbb)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8a)
@@ -2112,6 +2224,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x8b && s[3] <= 0x8f) || s[3] >= 0xb0))
             return 0;
         }
+
         if (s[2] == 0xbd)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x85) || s[3] >= 0x91))
@@ -2120,6 +2233,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x86 && s[3] <= 0x90))
             return 0;
         }
+
         if (s[2] == 0xbe)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x81) || s[3] >= 0x86))
@@ -2129,6 +2243,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x91)
       {
         if ((s[2] == 0x8a || (s[2] >= 0x94 && s[2] <= 0x95) || s[2] == 0x9b
@@ -2148,6 +2263,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x81 || s[3] >= 0xb8))
             return 0;
         }
+
         if (s[2] == 0x81)
         {
           if (((s[3] >= 0x87 && s[3] <= 0xaf) || (s[3] >= 0xb1 && s[3] <= 0xb2)
@@ -2158,6 +2274,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb3 && s[3] <= 0xb4) || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0x82)
         {
           if (((s[3] >= 0x82 && s[3] <= 0xb2) || (s[3] >= 0xb7 && s[3] <= 0xb8)
@@ -2168,6 +2285,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb9 && s[3] <= 0xba) || s[3] == 0xbd))
             return 0;
         }
+
         if (s[2] == 0x83)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x81) || (s[3] >= 0x83 && s[3] <= 0x8c)
@@ -2177,6 +2295,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x82 || s[3] == 0x8d))
             return 0;
         }
+
         if (s[2] == 0x84)
         {
           if (((s[3] >= 0x83 && s[3] <= 0xa6) || s[3] == 0xac || s[3] >= 0xb5))
@@ -2186,6 +2305,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xad && s[3] <= 0xb4)))
             return 0;
         }
+
         if (s[2] == 0x85)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb2) || s[3] >= 0xb4))
@@ -2194,6 +2314,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0xb3)
             return 0;
         }
+
         if (s[2] == 0x86)
         {
           if (((s[3] >= 0x82 && s[3] <= 0xb5) || s[3] == 0xbf))
@@ -2203,6 +2324,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb6 && s[3] <= 0xbe)))
             return 0;
         }
+
         if (s[2] == 0x87)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x88) || (s[3] >= 0x8d && s[3] <= 0x8e)
@@ -2212,6 +2334,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x89 && s[3] <= 0x8c) || s[3] == 0x8f))
             return 0;
         }
+
         if (s[2] == 0x88)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xae) || (s[3] >= 0xb2 && s[3] <= 0xb3)
@@ -2223,6 +2346,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb6 && s[3] <= 0xb7) || s[3] == 0xbe))
             return 0;
         }
+
         if (s[2] == 0x89)
         {
           if ((s[3] == 0x80 || s[3] >= 0x82))
@@ -2231,6 +2355,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x81)
             return 0;
         }
+
         if (s[2] == 0x8b)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9e) || (s[3] >= 0xa0 && s[3] <= 0xa2)
@@ -2240,6 +2365,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x9f || (s[3] >= 0xa3 && s[3] <= 0xaa)))
             return 0;
         }
+
         if (s[2] == 0x8c)
         {
           if (((s[3] >= 0x82 && s[3] <= 0xba) || s[3] >= 0xbd))
@@ -2249,6 +2375,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xbb && s[3] <= 0xbc)))
             return 0;
         }
+
         if (s[2] == 0x8d)
         {
           if (((s[3] >= 0x81 && s[3] <= 0xa5) || (s[3] >= 0xad && s[3] <= 0xaf)
@@ -2259,6 +2386,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb0 && s[3] <= 0xb4)))
             return 0;
         }
+
         if (s[2] == 0x8e)
         {
           if ((s[3] >= 0x80 && s[3] <= 0xba))
@@ -2267,6 +2395,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xbb)
             return 0;
         }
+
         if (s[2] == 0x8f)
         {
           if (((s[3] >= 0x81 && s[3] <= 0x8d) || s[3] == 0x8f || s[3] == 0x91
@@ -2277,6 +2406,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa1 && s[3] <= 0xa2)))
             return 0;
         }
+
         if (s[2] == 0x90)
         {
           if ((s[3] >= 0x80 && s[3] <= 0xb7))
@@ -2285,6 +2415,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xb8)
             return 0;
         }
+
         if (s[2] == 0x91)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x81) || s[3] == 0x85
@@ -2294,6 +2425,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x82 && s[3] <= 0x84) || s[3] == 0x86 || s[3] == 0x9e))
             return 0;
         }
+
         if (s[2] == 0x92)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb2) || s[3] == 0xb9
@@ -2303,6 +2435,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0xb3 && s[3] <= 0xb8) || s[3] == 0xba || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0x93)
         {
           if ((s[3] == 0x81 || s[3] >= 0x84))
@@ -2311,6 +2444,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x80 || (s[3] >= 0x82 && s[3] <= 0x83)))
             return 0;
         }
+
         if (s[2] == 0x96)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb1) || (s[3] >= 0xb6 && s[3] <= 0xbb)
@@ -2321,6 +2455,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0x97)
         {
           if (((s[3] >= 0x81 && s[3] <= 0x9b) || s[3] >= 0x9e))
@@ -2329,6 +2464,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x80 || (s[3] >= 0x9c && s[3] <= 0x9d)))
             return 0;
         }
+
         if (s[2] == 0x98)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb2) || (s[3] >= 0xbb && s[3] <= 0xbc)
@@ -2338,6 +2474,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0xb3 && s[3] <= 0xba) || s[3] == 0xbd || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0x99)
         {
           if (s[3] >= 0x81)
@@ -2346,6 +2483,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x80)
             return 0;
         }
+
         if (s[2] == 0x9a)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaa) || s[3] == 0xac
@@ -2357,6 +2495,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xb7))
             return 0;
         }
+
         if (s[2] == 0x9c)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9c) || s[3] == 0x9e
@@ -2368,6 +2507,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa7 && s[3] <= 0xab)))
             return 0;
         }
+
         if (s[2] == 0xa0)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xae) || s[3] == 0xb8 || s[3] >= 0xbb))
@@ -2377,6 +2517,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb9 && s[3] <= 0xba)))
             return 0;
         }
+
         if (s[2] == 0xa4)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xba) || s[3] == 0xbd || s[3] == 0xbf))
@@ -2385,6 +2526,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0xbb && s[3] <= 0xbc) || s[3] == 0xbe))
             return 0;
         }
+
         if (s[2] == 0xa5)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x82) || s[3] >= 0x84))
@@ -2393,6 +2535,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x83)
             return 0;
         }
+
         if (s[2] == 0xa7)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x93) || (s[3] >= 0x98 && s[3] <= 0x99)
@@ -2403,6 +2546,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xa0))
             return 0;
         }
+
         if (s[2] == 0xa8)
         {
           if ((s[3] == 0x80 || (s[3] >= 0x8b && s[3] <= 0xb2)
@@ -2413,6 +2557,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xbb && s[3] <= 0xbe)))
             return 0;
         }
+
         if (s[2] == 0xa9)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x86) || (s[3] >= 0x88 && s[3] <= 0x90)
@@ -2423,6 +2568,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0x99 && s[3] <= 0x9b)))
             return 0;
         }
+
         if (s[2] == 0xaa)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x89) || s[3] == 0x97 || s[3] >= 0x9a))
@@ -2432,6 +2578,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0x98 && s[3] <= 0x99)))
             return 0;
         }
+
         if (s[2] == 0xad)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9f) || s[3] == 0xa1 || s[3] == 0xa5
@@ -2441,6 +2588,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0xa0 || (s[3] >= 0xa2 && s[3] <= 0xa4) || s[3] == 0xa6))
             return 0;
         }
+
         if (s[2] == 0xb0)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] == 0xb7 || s[3] == 0xbe))
@@ -2450,6 +2598,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0xb2)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x91) || (s[3] >= 0xa8 && s[3] <= 0xa9)
@@ -2461,6 +2610,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb5 && s[3] <= 0xb6)))
             return 0;
         }
+
         if (s[2] == 0xb4)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb0) || (s[3] >= 0xb7 && s[3] <= 0xb9)
@@ -2471,6 +2621,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xbc && s[3] <= 0xbd) || s[3] == 0xbf))
             return 0;
         }
+
         if (s[2] == 0xb5)
         {
           if ((s[3] == 0x86 || s[3] >= 0x88))
@@ -2479,6 +2630,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0x85) || s[3] == 0x87))
             return 0;
         }
+
         if (s[2] == 0xb6)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8f) || (s[3] >= 0x92 && s[3] <= 0x94)
@@ -2488,6 +2640,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x90 && s[3] <= 0x91) || s[3] == 0x95 || s[3] == 0x97))
             return 0;
         }
+
         if (s[2] == 0xb7)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] >= 0xb1))
@@ -2496,6 +2649,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0xb0)
             return 0;
         }
+
         if (s[2] == 0xbb)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xb2) || s[3] >= 0xb5))
@@ -2504,6 +2658,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb3 && s[3] <= 0xb4))
             return 0;
         }
+
         if (s[2] == 0xbc)
         {
           if (((s[3] >= 0x82 && s[3] <= 0xb5) || s[3] >= 0xbb))
@@ -2513,6 +2668,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xb6 && s[3] <= 0xba)))
             return 0;
         }
+
         if (s[2] == 0xbd)
         {
           if ((s[3] == 0x81 || (s[3] >= 0x83 && s[3] <= 0x99) || s[3] >= 0x9b))
@@ -2522,6 +2678,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x93)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x8f) || s[2] >= 0x92))
@@ -2535,6 +2692,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xb0)
             return 0;
         }
+
         if (s[2] == 0x91)
         {
           if (((s[3] >= 0x81 && s[3] <= 0x86) || s[3] >= 0x96))
@@ -2544,6 +2702,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x96)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x83) || (s[2] >= 0x85 && s[2] <= 0xaa)
@@ -2560,6 +2719,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xad && s[3] <= 0xaf)))
             return 0;
         }
+
         if (s[2] == 0xab)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] >= 0xb5))
@@ -2568,6 +2728,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb0 && s[3] <= 0xb4))
             return 0;
         }
+
         if (s[2] == 0xac)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] >= 0xb7))
@@ -2576,6 +2737,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb0 && s[3] <= 0xb6))
             return 0;
         }
+
         if (s[2] == 0xbd)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8e) || s[3] >= 0x90))
@@ -2584,6 +2746,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x8f)
             return 0;
         }
+
         if (s[2] == 0xbe)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8e) || s[3] >= 0x93))
@@ -2592,6 +2755,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x8f && s[3] <= 0x92))
             return 0;
         }
+
         if (s[2] == 0xbf)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9f) || (s[3] >= 0xa5 && s[3] <= 0xaf)
@@ -2606,6 +2770,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if ((s[1] == 0x97 || (s[1] >= 0xa0 && s[1] <= 0xae)
            || (s[1] >= 0xb0 && s[1] <= 0xbe)))
         return 2;
@@ -2626,6 +2791,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0x9a) || s[3] == 0xbf))
             return 2;
         }
+
         if (s[2] == 0xb4)
         {
           if (s[3] >= 0xa1)
@@ -2634,6 +2800,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x80 && s[3] <= 0xa0))
             return 2;
         }
+
         if (s[2] == 0xb7)
         {
           if (s[3] >= 0xb3)
@@ -2643,6 +2810,7 @@ utf8_width(const unsigned char *s)
             return 2;
         }
       }
+
       if (s[1] == 0x99)
       {
         if (s[2] >= 0x88)
@@ -2659,6 +2827,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0x91) || s[3] >= 0xa0))
             return 2;
         }
+
         if (s[2] == 0x87)
         {
           if (s[3] >= 0x93)
@@ -2668,6 +2837,7 @@ utf8_width(const unsigned char *s)
             return 2;
         }
       }
+
       if (s[1] == 0x9a)
       {
         if ((s[2] >= 0x80 && s[2] <= 0xbe))
@@ -2684,6 +2854,7 @@ utf8_width(const unsigned char *s)
             return 2;
         }
       }
+
       if (s[1] == 0x9b)
       {
         if (((s[2] >= 0x8c && s[2] <= 0xb1) || s[2] >= 0xb3))
@@ -2700,6 +2871,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xa8) || s[3] == 0xb2))
             return 2;
         }
+
         if (s[2] == 0x85)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8f) || (s[3] >= 0x93 && s[3] <= 0x94)
@@ -2711,6 +2883,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa4 && s[3] <= 0xa8) || s[3] >= 0xb0))
             return 2;
         }
+
         if (s[2] == 0x8b)
         {
           if (s[3] >= 0xbc)
@@ -2719,6 +2892,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x80 && s[3] <= 0xbb))
             return 2;
         }
+
         if (s[2] == 0xb2)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x9c) || s[3] == 0x9f || s[3] >= 0xa4))
@@ -2729,6 +2903,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x9c)
       {
         if (((s[2] >= 0x80 && s[2] <= 0xbb) || s[2] >= 0xbe))
@@ -2742,6 +2917,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xad) || s[3] >= 0xb0))
             return 0;
         }
+
         if (s[2] == 0xbd)
         {
           if (s[3] >= 0x87)
@@ -2751,6 +2927,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x9d)
       {
         if (((s[2] >= 0x80 && s[2] <= 0x83) || (s[2] >= 0x87 && s[2] <= 0x88)
@@ -2766,6 +2943,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xa7 && s[3] <= 0xa8))
             return 0;
         }
+
         if (s[2] == 0x85)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xa6)
@@ -2775,6 +2953,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0xa7 && s[3] <= 0xa9) || s[3] >= 0xb3))
             return 0;
         }
+
         if (s[2] == 0x86)
         {
           if (((s[3] >= 0x83 && s[3] <= 0x84) || (s[3] >= 0x8c && s[3] <= 0xa9)
@@ -2785,6 +2964,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xaa && s[3] <= 0xad)))
             return 0;
         }
+
         if (s[2] == 0x89)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x81) || (s[3] >= 0x85 && s[3] <= 0x9a)
@@ -2795,6 +2975,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0x9b && s[3] <= 0x9c)))
             return 0;
         }
+
         if (s[2] == 0x8c)
           return 2;
 
@@ -2807,6 +2988,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa0 && s[3] <= 0xb6)))
             return 2;
         }
+
         if (s[2] == 0xa8)
         {
           if ((s[3] >= 0xb7 && s[3] <= 0xba))
@@ -2815,6 +2997,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xb6) || s[3] >= 0xbb))
             return 0;
         }
+
         if (s[2] == 0xa9)
         {
           if (((s[3] >= 0xad && s[3] <= 0xb4) || s[3] >= 0xb6))
@@ -2823,6 +3006,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xac) || s[3] == 0xb5))
             return 0;
         }
+
         if (s[2] == 0xaa)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x83) || (s[3] >= 0x85 && s[3] <= 0x9a)
@@ -2834,6 +3018,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x9e)
       {
         if ((s[2] == 0x81 || s[2] == 0x83 || (s[2] >= 0x85 && s[2] <= 0x89)
@@ -2854,6 +3039,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa6 && s[3] <= 0xaa)))
             return 0;
         }
+
         if (s[2] == 0x82)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8e) || s[3] >= 0x90))
@@ -2862,6 +3048,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x8f)
             return 0;
         }
+
         if (s[2] == 0x84)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] >= 0xb7))
@@ -2870,6 +3057,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb0 && s[3] <= 0xb6))
             return 0;
         }
+
         if (s[2] == 0x8a)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xad) || s[3] >= 0xaf))
@@ -2878,6 +3066,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0xae)
             return 0;
         }
+
         if ((s[2] == 0x8b || s[2] == 0x93))
         {
           if (((s[3] >= 0x80 && s[3] <= 0xab) || s[3] >= 0xb0))
@@ -2886,6 +3075,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xac && s[3] <= 0xaf))
             return 0;
         }
+
         if (s[2] == 0x97)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xad) || s[3] >= 0xb0))
@@ -2894,6 +3084,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xae && s[3] <= 0xaf))
             return 0;
         }
+
         if (s[2] == 0x9b)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xa2) || (s[3] >= 0xa4 && s[3] <= 0xa5)
@@ -2905,6 +3096,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xb5))
             return 0;
         }
+
         if (s[2] == 0xa3)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8f) || s[3] >= 0x97))
@@ -2913,6 +3105,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x90 && s[3] <= 0x96))
             return 0;
         }
+
         if (s[2] == 0xa5)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x83) || s[3] >= 0x8b))
@@ -2922,6 +3115,7 @@ utf8_width(const unsigned char *s)
             return 0;
         }
       }
+
       if (s[1] == 0x9f)
       {
         if (((s[2] >= 0x81 && s[2] <= 0x82) || (s[2] >= 0x84 && s[2] <= 0x85)
@@ -2937,6 +3131,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x84)
             return 2;
         }
+
         if (s[2] == 0x83)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8e) || s[3] >= 0x90))
@@ -2945,6 +3140,7 @@ utf8_width(const unsigned char *s)
           if (s[3] == 0x8f)
             return 2;
         }
+
         if (s[2] == 0x86)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8d) || (s[3] >= 0x8f && s[3] <= 0x90)
@@ -2954,6 +3150,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x8e || (s[3] >= 0x91 && s[3] <= 0x9a) || s[3] == 0xae))
             return 2;
         }
+
         if (s[2] == 0x87)
         {
           if ((s[3] >= 0x80 && s[3] <= 0xa5))
@@ -2962,6 +3159,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xa6)
             return 2;
         }
+
         if (s[2] == 0x88)
         {
           if (((s[3] >= 0x83 && s[3] <= 0x8f) || s[3] >= 0xbc))
@@ -2971,6 +3169,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0x90 && s[3] <= 0xbb)))
             return 2;
         }
+
         if (s[2] == 0x89)
         {
           if (((s[3] >= 0x89 && s[3] <= 0x8f) || (s[3] >= 0x92 && s[3] <= 0x9f)
@@ -2981,6 +3180,7 @@ utf8_width(const unsigned char *s)
                || (s[3] >= 0xa0 && s[3] <= 0xa5)))
             return 2;
         }
+
         if (s[2] == 0x8c)
         {
           if (((s[3] >= 0xa1 && s[3] <= 0xac) || s[3] == 0xb6))
@@ -2990,6 +3190,7 @@ utf8_width(const unsigned char *s)
                || s[3] >= 0xb7))
             return 2;
         }
+
         if (s[2] == 0x8d)
         {
           if (s[3] == 0xbd)
@@ -2998,6 +3199,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xbc) || s[3] >= 0xbe))
             return 2;
         }
+
         if (s[2] == 0x8e)
         {
           if ((s[3] >= 0x94 && s[3] <= 0x9f))
@@ -3006,6 +3208,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0x93) || s[3] >= 0xa0))
             return 2;
         }
+
         if (s[2] == 0x8f)
         {
           if (((s[3] >= 0x8b && s[3] <= 0x8e) || (s[3] >= 0x94 && s[3] <= 0x9f)
@@ -3021,6 +3224,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xbb)
             return 0;
         }
+
         if (s[2] == 0x90)
         {
           if (s[3] == 0xbf)
@@ -3029,6 +3233,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x80 && s[3] <= 0xbe))
             return 2;
         }
+
         if (s[2] == 0x91)
         {
           if (s[3] == 0x81)
@@ -3037,6 +3242,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x80 || s[3] >= 0x82))
             return 2;
         }
+
         if ((s[2] == 0x92 || s[2] == 0x98 || s[2] == 0x9a
              || (s[2] >= 0xa6 && s[2] <= 0xa7) || s[2] == 0xaa))
           return 2;
@@ -3049,6 +3255,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0xbc) || s[3] == 0xbf))
             return 2;
         }
+
         if (s[2] == 0x94)
         {
           if (s[3] >= 0xbe)
@@ -3057,6 +3264,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x80 && s[3] <= 0xbd))
             return 2;
         }
+
         if (s[2] == 0x95)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8a) || s[3] == 0x8f
@@ -3067,6 +3275,7 @@ utf8_width(const unsigned char *s)
                || s[3] == 0xba))
             return 2;
         }
+
         if (s[2] == 0x96)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x94) || (s[3] >= 0x97 && s[3] <= 0xa3)
@@ -3076,6 +3285,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x95 && s[3] <= 0x96) || s[3] == 0xa4))
             return 2;
         }
+
         if (s[2] == 0x97)
         {
           if ((s[3] >= 0x80 && s[3] <= 0xba))
@@ -3084,6 +3294,7 @@ utf8_width(const unsigned char *s)
           if (s[3] >= 0xbb)
             return 2;
         }
+
         if (s[2] == 0x99)
         {
           if (s[3] >= 0x90)
@@ -3092,6 +3303,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0x80 && s[3] <= 0x8f))
             return 2;
         }
+
         if (s[2] == 0x9b)
         {
           if (((s[3] >= 0x86 && s[3] <= 0x8b) || (s[3] >= 0x8d && s[3] <= 0x8f)
@@ -3113,6 +3325,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb4 && s[3] <= 0xbc))
             return 2;
         }
+
         if (s[2] == 0x9f)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x99) || (s[3] >= 0x9b && s[3] <= 0x9f)
@@ -3122,6 +3335,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x9a || (s[3] >= 0xa0 && s[3] <= 0xab) || s[3] == 0xb0))
             return 2;
         }
+
         if (s[2] == 0xa4)
         {
           if (((s[3] >= 0x80 && s[3] <= 0x8b) || s[3] == 0xbb))
@@ -3130,6 +3344,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x8c && s[3] <= 0xba) || s[3] >= 0xbc))
             return 2;
         }
+
         if (s[2] == 0xa5)
         {
           if (s[3] == 0x86)
@@ -3138,6 +3353,7 @@ utf8_width(const unsigned char *s)
           if (((s[3] >= 0x80 && s[3] <= 0x85) || s[3] >= 0x87))
             return 2;
         }
+
         if (s[2] == 0xa9)
         {
           if (((s[3] >= 0x80 && s[3] <= 0xaf) || s[3] >= 0xbd))
@@ -3146,6 +3362,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] >= 0xb0 && s[3] <= 0xbc))
             return 2;
         }
+
         if (s[2] == 0xab)
         {
           if ((s[3] == 0x87 || (s[3] >= 0x89 && s[3] <= 0x8b) || s[3] == 0x9e
@@ -3159,6 +3376,7 @@ utf8_width(const unsigned char *s)
             return 2;
         }
       }
+
       if ((s[1] == 0xaf || s[1] == 0xbf))
       {
         if ((s[2] >= 0x80 && s[2] <= 0xbe))
@@ -3195,6 +3413,7 @@ utf8_width(const unsigned char *s)
           if ((s[3] == 0x81 || s[3] >= 0xa0))
             return 0;
         }
+
         if ((s[2] == 0x81 || (s[2] >= 0x84 && s[2] <= 0x86)))
           return 0;
 
@@ -3209,6 +3428,7 @@ utf8_width(const unsigned char *s)
       }
     }
   }
+
   return 1;
 }
 
@@ -3263,6 +3483,7 @@ utf8_is_extended_pictographic(const unsigned char *s, size_t n)
   {
     if (s[0] == 0xc2)
       return s[1] == 0xa9 || s[1] == 0xae;
+
     return 0;
   }
   else if (n == 3)
@@ -3331,6 +3552,7 @@ utf8_is_extended_pictographic(const unsigned char *s, size_t n)
         return (s[2] >= 0x85 && s[2] <= 0x87) || (s[2] >= 0x9b && s[2] <= 0x9c);
       else if (s[1] == 0xad)
         return s[2] == 0x90 || s[2] == 0x95;
+
       return 0;
     }
     else if (s[0] == 0xe3)
@@ -3339,8 +3561,10 @@ utf8_is_extended_pictographic(const unsigned char *s, size_t n)
         return s[2] == 0xb0 || s[2] == 0xbd;
       else if (s[1] == 0x8a)
         return s[2] == 0x97 || s[2] == 0x99;
+
       return 0;
     }
+
     return 0;
   }
   else if (n == 4)
@@ -3441,12 +3665,16 @@ utf8_is_extended_pictographic(const unsigned char *s, size_t n)
         else if (s[2] == 0xa9)
           return (s[3] >= 0x98 && s[3] <= 0x9f)
                  || (s[3] >= 0xae && s[3] <= 0xbf);
+
         return 0;
       }
+
       return 0;
     }
+
     return 0;
   }
+
   return 0;
 }
 

@@ -111,6 +111,7 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
   }
 
   f = fopen_safe(filename, "r");
+
   if (!f)
   {
     if (error)
@@ -145,6 +146,7 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
       int ch;
 
       ch = fgetc(f);
+
       if (ch == EOF)
       {
         if (ferror(f))
@@ -161,6 +163,7 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
     }
 
     s = buf;
+
     while (isspace((unsigned char)*s))
       s++;
 
@@ -179,11 +182,13 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
       /* """"""""""""""""""""""""""""""""""""""""""""""""""""" */
       s++;
       tmp = strchr(s, ']');
+
       if (!tmp)
       {
         code = 2;
         break;
       }
+
       *tmp = '\0';
 
       /* Create and append the section. */
@@ -204,18 +209,21 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
       /* Preserve the original semicolon-comment syntax. */
       /* """"""""""""""""""""""""""""""""""""""""""""""" */
       tmp = strchr(s, ';');
+
       if (tmp)
         *tmp = '\0';
 
       /* Trim trailing whitespace from the complete entry. */
       /* """"""""""""""""""""""""""""""""""""""""""""""""" */
       tmp = s + strlen(s);
+
       while (tmp != s && isspace((unsigned char)tmp[-1]))
         *--tmp = '\0';
 
       /* Split the parameter name and value at the first '='. */
       /* """""""""""""""""""""""""""""""""""""""""""""""""""" */
       value = strchr(s, '=');
+
       if (!value)
       {
         code = 3;
@@ -230,6 +238,7 @@ ini_load(char *filename, unsigned *error, unsigned *error_line)
       /* Trim trailing whitespace from the parameter name. */
       /* """"""""""""""""""""""""""""""""""""""""""""""""" */
       tmp = s + strlen(s);
+
       while (tmp != s && isspace((unsigned char)tmp[-1]))
         *--tmp = '\0';
 
@@ -398,4 +407,5 @@ ini_dump(struct ini_info *ii)
       printf("%s=%s\n", parameter, value);
   }
 }
+
 #endif

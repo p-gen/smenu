@@ -180,8 +180,10 @@ tst_substring_traverse(tst_node_t *p, int (*cb)(void *), int f, int32_t c)
   if (p->codepoint == c)
   {
     sub_tst_t *d = tst_search_list->tail->data;
+
     if (p->equal)
       insert_sorted_ptr(&d->array, &d->size, &d->count, p->equal);
+
     r = 1;
   }
 
@@ -220,8 +222,10 @@ tst_fuzzy_traverse(tst_node_t *p, int (*cb)(void *), int f, int32_t c)
   if (fold_ascii(p->codepoint) == fold_ascii(c))
   {
     sub_tst_t *d = tst_search_list->tail->data;
+
     if (p->equal)
       insert_sorted_ptr(&d->array, &d->size, &d->count, p->equal);
+
     r = 1;
   }
 
@@ -324,6 +328,7 @@ tst_search_in_word(tst_node_t *p, int32_t c)
   {
     if (p->codepoint == c)
       return p;
+
     p = p->equal;
   }
 
@@ -356,6 +361,7 @@ append_tst_search_list(char *g, long l)
   for (i = 0; i < o->count; i++)
   {
     tst_node_t *q = tst_search_in_word(o->array[i], c);
+
     if (q)
       insert_sorted_ptr(&w->array, &w->size, &w->count, q);
   }
@@ -384,6 +390,7 @@ insert_sorted_ptr(tst_node_t ***a, long *s, long *n, tst_node_t *p)
 
     if ((*a)[m] == p)
       return;
+
     if ((uintptr_t)p < (uintptr_t)(*a)[m])
       r = m;
     else

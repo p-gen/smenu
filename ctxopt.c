@@ -381,6 +381,7 @@ fatal(errors e, char *errmsg)
           break;
 
         case CTXOPTMISPAR:
+
           if (cur_state->ctx_par_name != NULL)
             fprintf(stderr,
                     "the mandatory parameter(s) %s are missing in the context "
@@ -404,14 +405,17 @@ fatal(errors e, char *errmsg)
           break;
 
         case CTXOPTUNXARG:
+
           if (cur_state->cur_opt_par_name != NULL)
             fprintf(stderr,
                     "The parameter %s takes no arguments "
                     "or has too many arguments.\n",
                     cur_state->cur_opt_par_name);
+
           break;
 
         case CTXOPTMISARG:
+
           if (cur_state->pre_opt_par_name != NULL)
             fprintf(stderr,
                     "%s requires argument(s).\n",
@@ -420,9 +424,11 @@ fatal(errors e, char *errmsg)
             fprintf(stderr,
                     "%s requires argument(s).\n",
                     cur_state->cur_opt_par_name);
+
           break;
 
         case CTXOPTDUPOPT:
+
           if (cur_state->pre_opt_par_name != NULL)
             fprintf(stderr,
                     "The parameter %s can only appear once in the context "
@@ -434,6 +440,7 @@ fatal(errors e, char *errmsg)
                     "The parameter %s can only appear once "
                     "in the main context.\n",
                     cur_state->cur_opt_params);
+
           break;
 
         case CTXOPTUNKPAR:
@@ -451,6 +458,7 @@ fatal(errors e, char *errmsg)
           break;
 
         case CTXOPTCTEOPT:
+
           if (cur_state->ctx_par_name)
             fprintf(stderr,
                     "The parameter %s must appear exactly %d times "
@@ -464,9 +472,11 @@ fatal(errors e, char *errmsg)
                     "in the main context.\n",
                     cur_state->cur_opt_params,
                     cur_state->opts_count);
+
           break;
 
         case CTXOPTCTLOPT:
+
           if (cur_state->ctx_par_name)
             fprintf(stderr,
                     "The parameter %s must appear less than %d times "
@@ -480,9 +490,11 @@ fatal(errors e, char *errmsg)
                     "in the main context.\n",
                     cur_state->cur_opt_params,
                     cur_state->opts_count);
+
           break;
 
         case CTXOPTCTGOPT:
+
           if (cur_state->ctx_par_name)
             fprintf(stderr,
                     "The parameter %s must appear more than %d times "
@@ -496,6 +508,7 @@ fatal(errors e, char *errmsg)
                     "in the main context.\n",
                     cur_state->cur_opt_params,
                     cur_state->opts_count);
+
           break;
 
         case CTXOPTCTEARG:
@@ -556,6 +569,7 @@ xmalloc(size_t size)
 
   real_size = (size > 0) ? size : 1;
   allocated = malloc(real_size);
+
   if (allocated == NULL)
     fatal_internal("Insufficient memory (attempt to malloc %lu bytes).\n",
                    (unsigned long int)size);
@@ -574,6 +588,7 @@ xcalloc(size_t n, size_t size)
   n         = (n > 0) ? n : 1;
   size      = (size > 0) ? size : 1;
   allocated = calloc(n, size);
+
   if (allocated == NULL)
     fatal_internal("Insufficient memory (attempt to calloc %lu bytes).\n",
                    (unsigned long int)size);
@@ -590,6 +605,7 @@ xrealloc(void *p, size_t size)
   void *allocated;
 
   allocated = realloc(p, size);
+
   if (allocated == NULL && size > 0)
     fatal_internal("Insufficient memory (attempt to xrealloc %lu bytes).\n",
                    (unsigned long int)size);
@@ -971,6 +987,7 @@ bst_delete(const void * vkey, void ** vrootp,
     { /* D3: Find NULL link */
       for (q = r->llink; q->llink != NULL; q = r->llink)
         r = q;
+
       r->llink = q->rlink;
       q->llink = (*rootp)->llink;
       q->rlink = (*rootp)->rlink;
@@ -1255,6 +1272,7 @@ strappend(char *str, ...)
     strcat(str, s);
     s = va_arg(args, char *);
   }
+
   va_end(args);
 
   return str;
@@ -1875,6 +1893,7 @@ print_before_constraints(ll_t *list)
         if (before_node != NULL)
           fprintf(output_stream, " and\n  ");
       }
+
       fprintf(output_stream, " will be evaluated after %s\n", opt->params);
     }
 
@@ -2174,10 +2193,13 @@ bst_match_par_cb(const void *node, walk_order_e kind, int level)
           user_string2 = strappend(user_string2, "- ", ctx->name, (char *)0);
         else
           user_string2 = strappend(user_string2, "\n- ", ctx->name, (char *)0);
+
         break;
       }
+
       str[strlen(str) - 1] = '\0';
     }
+
     free(str);
   }
 }
@@ -2379,18 +2401,24 @@ check_for_occurrence_issues(ctx_inst_t *ctx_inst)
       switch (opt->opt_count_oper)
       {
         case '=':
+
           if (opt->occurrences > 0 && opt->opt_count_mark != opt->occurrences)
             fatal(CTXOPTCTEOPT, "");
+
           break;
 
         case '<':
+
           if (opt->occurrences > 0 && opt->opt_count_mark <= opt->occurrences)
             fatal(CTXOPTCTLOPT, "");
+
           break;
 
         case '>':
+
           if (opt->occurrences > 0 && opt->opt_count_mark >= opt->occurrences)
             fatal(CTXOPTCTGOPT, "");
+
           break;
       }
 
@@ -2400,6 +2428,7 @@ check_for_occurrence_issues(ctx_inst_t *ctx_inst)
   /* Checks arguments. */
   /* """"""""""""""""" */
   node = ctx_inst->opt_inst_list->head;
+
   while (node != NULL)
   {
     opt_inst = node->data;
@@ -2417,23 +2446,30 @@ check_for_occurrence_issues(ctx_inst_t *ctx_inst)
       switch (opt->opt_args_count_oper)
       {
         case '=':
+
           if (nb_values > 0 && opt->opt_args_count_mark != nb_values)
             fatal(CTXOPTCTEARG, "");
+
           break;
 
         case '<':
+
           if (nb_values > 0 && opt->opt_args_count_mark <= nb_values)
             fatal(CTXOPTCTLARG, "");
+
           break;
 
         case '>':
+
           if (nb_values > 0 && opt->opt_args_count_mark >= nb_values)
             fatal(CTXOPTCTGARG, "");
+
           break;
       }
 
     node = node->next;
   }
+
   cur_state->cur_opt_params   = cur_opt_params;
   cur_state->cur_opt_par_name = cur_opt_par_name;
 }
@@ -2503,6 +2539,7 @@ check_for_requirement_issues(ctx_inst_t *ctx_inst)
           found = 1; /* A required option has been seen, */
           break;     /* accept the group.                */
         }
+
         req_node = req_node->next;
       }
 
@@ -2596,7 +2633,9 @@ opt_parse(char *s, opt_t **opt)
     opt_optional = 1;
     s++;
   }
+
   s = strtoken(s, token, sizeof(token) - 1, "[^] \n\t.]", &pos);
+
   if (s == NULL)
     return -1; /* Empty string. */
 
@@ -2610,6 +2649,7 @@ opt_parse(char *s, opt_t **opt)
   /* ALPHA+(ALPHANUM|_)*      */
   /* """""""""""""""""""""""" */
   p = token;
+
   if (!isalpha(*p) && *p != '*')
     return -(s - s_orig - 1); /* opt_name must start with a letter. */
 
@@ -2634,6 +2674,7 @@ opt_parse(char *s, opt_t **opt)
   if (*s == ']')
   {
     s++;
+
     while (isblank(*s))
       s++;
 
@@ -2730,6 +2771,7 @@ opt_parse(char *s, opt_t **opt)
         int      offset = 0;
 
         n = sscanf(s + 1, "%u%n", &value, &offset);
+
         if (n != 1)
         {
           free(opt_name);
@@ -2772,16 +2814,19 @@ opt_parse(char *s, opt_t **opt)
           int      offset;
 
           n = sscanf(s + 1, "%u%n", &value, &offset);
+
           if (n == 1)
           {
             opt_args_count_matter = 1;
             opt_args_count_oper   = *s;
             opt_args_count_mark   = value;
           }
+
           s += offset + 1;
         }
       }
     }
+
     if (*s == ']')
     {
       /* Abort on extraneous ] if the option is mandatory. */
@@ -2989,6 +3034,7 @@ ctxopt_init(char *prog_name, char *init_flags)
   /* Initialize custom error function pointers to NULL. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""" */
   err_functions = xmalloc((CTXOPTERRNB + 1) * sizeof(void *));
+
   for (n = 0; n < (CTXOPTERRNB + 1); n++)
     err_functions[n] = NULL;
 
@@ -3069,6 +3115,7 @@ opt_set_parms(char *opt_name, char *par_str)
   /* Look if the given option is defined. */
   /* """""""""""""""""""""""""""""""""""" */
   opt = locate_opt(opt_name);
+
   if (opt == NULL)
     fatal_internal("Unknown option %s.", opt_name);
 
@@ -3077,6 +3124,7 @@ opt_set_parms(char *opt_name, char *par_str)
   list = opt->ctx_list;
 
   lnode = list->head;
+
   while (lnode != NULL)
   {
     /* Locate the context in the contexts tree. */
@@ -3084,6 +3132,7 @@ opt_set_parms(char *opt_name, char *par_str)
     ctx_name = ((ctx_t *)(lnode->data))->name;
 
     ctx = locate_ctx(ctx_name);
+
     if (ctx == NULL)
       fatal_internal("Unknown context %s.", ctx_name);
     else
@@ -3122,6 +3171,7 @@ opt_set_parms(char *opt_name, char *par_str)
 
           bst_search(par, &par_bst, par_compare);
         }
+
         par_name = xstrtok_r(NULL, " \t,", &end_tmp_par_str);
       }
 
@@ -3192,6 +3242,7 @@ new_ctx_inst(ctx_t *ctx, ctx_inst_t *prev_ctx_inst)
   /* Initialize the occurrence counters of each opt allowed in the context. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   node = ctx->opt_list->head;
+
   while (node != NULL)
   {
     opt              = node->data;
@@ -3284,6 +3335,7 @@ new_ctx_inst(ctx_t *ctx, ctx_inst_t *prev_ctx_inst)
   /* list set in the context by ctxopt_add_ctx_settings/required. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   node = ctx->req_list->head;
+
   while (node != NULL)
   {
     req_t *req = xmalloc(sizeof(req_t));
@@ -3305,6 +3357,7 @@ new_ctx_inst(ctx_t *ctx, ctx_inst_t *prev_ctx_inst)
         else
           fatal_internal("Unknown option %s.", opt_name);
       }
+
       ll_append(ctx_inst->opt_req_list, req);
     }
     else
@@ -3314,6 +3367,7 @@ new_ctx_inst(ctx_t *ctx, ctx_inst_t *prev_ctx_inst)
 
     node = node->next;
   }
+
   return ctx_inst;
 }
 
@@ -3401,6 +3455,7 @@ build_cmdline_list(int nb_words, char **words)
       }
 
       end = len - 1;
+
       if (str[end] == '{' || str[end] == '}')
       {
         if (end > 0 && str[end - 1] != '\\')
@@ -3429,6 +3484,7 @@ build_cmdline_list(int nb_words, char **words)
                           xstrndup(str + start, end - start + 1));
         else
           ll_append(cmdline_list, xstrndup(str + start, end - start + 1));
+
         start_node = cmdline_list->tail;
       }
     }
@@ -3444,6 +3500,7 @@ build_cmdline_list(int nb_words, char **words)
   node = cmdline_list->head;
 
   level = 0;
+
   while (node != NULL)
   {
     word = node->data;
@@ -3606,6 +3663,7 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
   /* CTXOPT debug setting. */
   /* """"""""""""""""""""" */
   ctxopt_debug_env = getenv("CTXOPT_DEBUG");
+
   if (ctxopt_debug_env != NULL && *ctxopt_debug_env != '\0')
     ctxopt_debug = 1;
   else
@@ -3763,6 +3821,7 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
         /* the loop.                                                       */
         /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""*/
         prefix = look_for_valid_prefix_in_word(par_name, ctx, &pos, &popt);
+
         if (prefix != NULL && pos != 0)
         {
           if (ctxopt_debug)
@@ -3970,6 +4029,7 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
           while (opt_inst_node != NULL)
           {
             tmp_opt_inst = opt_inst_node->data;
+
             if (!tmp_opt_inst->opt->eval_first)
             {
               ll_insert_before(ctx_inst->opt_inst_list,
@@ -4007,6 +4067,7 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
         /* the incomp_bst_list of the context instance.                */
         /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
         node = ctx_inst->incomp_bst_list->head;
+
         while (node != NULL)
         {
           bst         = node->data;
@@ -4120,9 +4181,11 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
       /* the attached constraints if any.              */
       /* """"""""""""""""""""""""""""""""""""""""""""" */
       cstr_node = opt->constraints_list->head;
+
       while (cstr_node != NULL)
       {
         cstr = cstr_node->data;
+
         if (!cstr->constraint(cstr->nb_args,
                               cstr->args,
                               par_name,
@@ -4184,6 +4247,7 @@ ctxopt_analyze(int nb_words, char **words, int *nb_rem_args, char ***rem_args)
   /* Look if a context_instance has unseen mandatory options. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   node = ctx_inst_list->head;
+
   while (node != NULL)
   {
     ctx_inst = node->data;
@@ -4280,6 +4344,7 @@ evaluate_ctx_inst(ctx_inst_t *ctx_inst)
   /* option to evaluate.                                                */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   opt_inst_node = ctx_inst->opt_inst_list->head;
+
   if (opt_inst_node == NULL)
     return;
 
@@ -4378,6 +4443,7 @@ ctxopt_new_ctx(char *name, char *opts_specs)
       fatal_internal("A context name must only contain letters, "
                      "numbers or '_': %s.",
                      name);
+
     p++;
   }
 
@@ -4768,6 +4834,7 @@ ctxopt_add_global_settings(settings s, ...)
     default:
       break;
   }
+
   va_end(args);
 }
 
@@ -4849,6 +4916,7 @@ ctxopt_add_opt_settings(settings s, ...)
         size_t l = strlen(params);
 
         opt->params = xstrdup(params);
+
         while ((n = strcspn(opt->params, " \t")) < l)
           opt->params[n] = '|';
       }
@@ -4897,10 +4965,12 @@ ctxopt_add_opt_settings(settings s, ...)
           opt->data = xrealloc(opt->data, nb_data * sizeof(void *));
           opt->data[nb_data - 1] = data;
         }
+
         opt->nb_data = nb_data;
       }
       else
         fatal_internal("Unknown option %s.", ptr);
+
       break;
     }
 
@@ -4944,6 +5014,7 @@ ctxopt_add_opt_settings(settings s, ...)
       }
       else
         fatal_internal("Unknown option %s.", ptr);
+
       break;
     }
 
@@ -5101,6 +5172,7 @@ ctxopt_add_opt_settings(settings s, ...)
     default:
       break;
   }
+
   va_end(args);
 }
 
@@ -5151,6 +5223,7 @@ ctxopt_add_ctx_settings(settings s, ...)
       }
       else
         fatal_internal("Unknown context %s.", ptr);
+
       break;
     }
 
@@ -5182,6 +5255,7 @@ ctxopt_add_ctx_settings(settings s, ...)
       }
       else
         fatal_internal("Unknown context %s.", ptr);
+
       break;
     }
 
@@ -5210,16 +5284,19 @@ ctxopt_add_ctx_settings(settings s, ...)
           ctx->data = xrealloc(ctx->data, nb_data * sizeof(void *));
           ctx->data[nb_data - 1] = data;
         }
+
         ctx->nb_data = nb_data;
       }
       else
         fatal_internal("Unknown context %s.", ptr);
+
       break;
     }
 
     default:
       break;
   }
+
   va_end(args);
 }
 

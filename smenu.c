@@ -676,6 +676,7 @@ disp_help(win_t               *win,
     nb_items = BUF_LEN(items_da);
 
     (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
     for (item = 0; item < nb_items; item++)
     {
       help_attr_entry_t *entry;
@@ -694,6 +695,7 @@ disp_help(win_t               *win,
     /* """"""""""""""""""""""""""""""""""""" */
     for (i = len; i < max_col; i++)
       fputc(' ', stdout);
+
     if (displayed_lines < win->max_lines)
       fputc('\n', stdout);
   }
@@ -830,8 +832,10 @@ decode_attr_toggles(char *s, attrib_t *attr)
         rc = 0;
         break;
     }
+
     s++;
   }
+
   return rc;
 }
 
@@ -969,9 +973,11 @@ parse_attr(char *str, attrib_t *attr, int colors)
       if (pos == s1) /* s1 starts with a / */
       {
         d1 = -1;
+
         if (sscanf(s1 + 1, "%d", &d2) == 0)
         {
           d2 = -1;
+
           if (n == 1)
             goto error;
         }
@@ -981,6 +987,7 @@ parse_attr(char *str, attrib_t *attr, int colors)
       else if (sscanf(s1, "%d/%d", &d1, &d2) < 2)
       {
         d1 = d2 = -1;
+
         if (n == 1)
           goto error;
       }
@@ -994,6 +1001,7 @@ parse_attr(char *str, attrib_t *attr, int colors)
       if (sscanf(s1, "%d", &d1) == 0)
       {
         d1 = -1;
+
         if (n == 2 || decode_attr_toggles(s1, attr) == 0)
           goto error;
       }
@@ -1399,6 +1407,7 @@ ini_parse(char     *filename,
   switch (error)
   {
     case 0:
+
       while ((section = ini_next_section(ini)))
         while ((value = ini_next_parameter(ini, &parameter)))
           /* Invalid values are ignored so the return value */
@@ -1413,6 +1422,7 @@ ini_parse(char     *filename,
                           section,
                           parameter,
                           value);
+
       break;
 
     case 1 /* Open failure. */:
@@ -1424,6 +1434,7 @@ ini_parse(char     *filename,
     default:
     {
       char *error_msg;
+
       switch (error)
       {
         case 2:
@@ -1703,6 +1714,7 @@ check_integer_constraint(int nb_args, char **args, char *value, char *par)
     fprintf(stderr, "The argument of %s is not an integer: %s", par, value);
     return 0;
   }
+
   return 1;
 }
 
@@ -1826,6 +1838,7 @@ update_bitmaps(search_mode_t     mode,
             /* stop here.                                               */
             /* """""""""""""""""""""""""""""""""""""""""""""""""""""""" */
             BIT_ON(bm, lmg + word_a[n].offset);
+
             if (affinity != END_AFFINITY)
               break;
           }
@@ -1844,6 +1857,7 @@ update_bitmaps(search_mode_t     mode,
           /* this last character in the word.                             */
           /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
           sg = lmg;
+
           while (j > 0)
           {
             if (langinfo->utf8)
@@ -1872,12 +1886,14 @@ update_bitmaps(search_mode_t     mode,
           if (j == 0)
           {
             BIT_ON(bm, lmg + word_a[n].offset);
+
             if (affinity != END_AFFINITY)
               break;
           }
         }
 
         lmg++;
+
         if (langinfo->utf8)
           start = utf8_next(start);
         else if (*(start + 1) != '\0')
@@ -1996,6 +2012,7 @@ update_bitmaps(search_mode_t     mode,
           mb_index++;
         }
       }
+
       free(str_orig);
 
       if (search_mode == FUZZY)
@@ -2199,6 +2216,7 @@ clean_matches(search_data_t *search_data, long size)
       ll_delete(tst_search_list, tst_search_list->tail);
       fuzzy_node = tst_search_list->tail;
     }
+
     sub_tst_data        = (sub_tst_t *)(fuzzy_node->data);
     sub_tst_data->count = 0;
   }
@@ -2426,6 +2444,7 @@ parse_regex_selector_part(char *str, ll_t **regex_list)
   /* compile it and add a compiled regex in a dedicated list. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   regex = xmalloc(sizeof(regex_t));
+
   if (regcomp(regex, str + 1, REG_EXTENDED | REG_NOSUB) == 0)
   {
     if (*regex_list == NULL)
@@ -2451,30 +2470,43 @@ attr_elem_cmp(void const *a, void const *b)
 
   if (ai->attr->fg != bi->attr->fg)
     return 1;
+
   if (ai->attr->bg != bi->attr->bg)
     return 1;
+
   if (ai->attr->bold != bi->attr->bold)
     return 1;
+
   if (ai->attr->dim != bi->attr->dim)
     return 1;
+
   if (ai->attr->reverse != bi->attr->reverse)
     return 1;
+
   if (ai->attr->standout != bi->attr->standout)
     return 1;
+
   if (ai->attr->no_standout != bi->attr->no_standout)
     return 1;
+
   if (ai->attr->underline != bi->attr->underline)
     return 1;
+
   if (ai->attr->no_underline != bi->attr->no_underline)
     return 1;
+
   if (ai->attr->italic != bi->attr->italic)
     return 1;
+
   if (ai->attr->no_italic != bi->attr->no_italic)
     return 1;
+
   if (ai->attr->invis != bi->attr->invis)
     return 1;
+
   if (ai->attr->blink != bi->attr->blink)
     return 1;
+
   if (ai->attr->reset != bi->attr->reset)
     return 1;
 
@@ -2576,31 +2608,37 @@ parse_selectors(char        *str,
   {
     case 'l':
     case 'L':
+
       if (!win->col_mode)
       {
         *unparsed = xstrdup(str);
         return;
       }
+
       type = ALEFT;
       break;
 
     case 'r':
     case 'R':
+
       if (!win->col_mode)
       {
         *unparsed = xstrdup(str);
         return;
       }
+
       type = ARIGHT;
       break;
 
     case 'c':
     case 'C':
+
       if (!win->col_mode)
       {
         *unparsed = xstrdup(str);
         return;
       }
+
       type = ACENTER;
       break;
 
@@ -2636,6 +2674,7 @@ parse_selectors(char        *str,
       break;
 
     default:
+
       if (!isgraph((unsigned char)c))
       {
         *unparsed = strprint(str);
@@ -2730,6 +2769,7 @@ parse_selectors(char        *str,
       *ptr++ = '\0';
 
     delim1 = *(str + start);
+
     if (delim1 == '-')
       l_open_range = 1;
 
@@ -2897,6 +2937,7 @@ parse_selectors(char        *str,
               *unparsed = strprint(str + start + pos);
             else
               *unparsed = strprint(str + start);
+
             return;
           }
           else
@@ -2930,6 +2971,7 @@ parse_selectors(char        *str,
               *unparsed = strprint(str + start + pos);
             else
               *unparsed = strprint(str + start);
+
             return;
           }
           else
@@ -2965,6 +3007,7 @@ parse_selectors(char        *str,
               *unparsed = strprint(str + start + pos);
             else
               *unparsed = strprint(str + start);
+
             return;
           }
           else
@@ -3032,6 +3075,7 @@ parse_selectors(char        *str,
             *unparsed = strprint(str + start + pos);
           else
             *unparsed = strprint(str + start);
+
           return;
         }
         else
@@ -3052,6 +3096,7 @@ parse_selectors(char        *str,
     switch (type)
     {
       case IN:
+
         if (*inc_interval_list == NULL)
           *inc_interval_list = ll_new();
 
@@ -3059,6 +3104,7 @@ parse_selectors(char        *str,
         break;
 
       case EX:
+
         if (*exc_interval_list == NULL)
           *exc_interval_list = ll_new();
 
@@ -3066,6 +3112,7 @@ parse_selectors(char        *str,
         break;
 
       case ALEFT:
+
         if (*al_interval_list == NULL)
           *al_interval_list = ll_new();
 
@@ -3073,6 +3120,7 @@ parse_selectors(char        *str,
         break;
 
       case ARIGHT:
+
         if (*ar_interval_list == NULL)
           *ar_interval_list = ll_new();
 
@@ -3080,6 +3128,7 @@ parse_selectors(char        *str,
         break;
 
       case ACENTER:
+
         if (*ac_interval_list == NULL)
           *ac_interval_list = ll_new();
 
@@ -3088,6 +3137,7 @@ parse_selectors(char        *str,
 
       case ATTR:
         attr = attr_new();
+
         if (parse_attr(attr_str, attr, term->colors))
         {
           free(attr_str);
@@ -3104,6 +3154,7 @@ parse_selectors(char        *str,
           else
           {
             ll_node_t *node;
+
             if ((node = ll_find(*at_interval_list, attr_elem, attr_elem_cmp))
                 != NULL)
             {
@@ -3127,6 +3178,7 @@ parse_selectors(char        *str,
           free(attr);
           return;
         }
+
         break;
     }
   }
@@ -3205,6 +3257,7 @@ parse_al_selectors(char        *str,
       break;
 
     default:
+
       if (!isgraph((unsigned char)c))
         return;
 
@@ -3242,6 +3295,7 @@ parse_al_selectors(char        *str,
     char *oldptr;
 
     oldptr = ptr;
+
     while (*ptr && *ptr != ',')
     {
       if (*ptr == '\\' && *(ptr + 1) != '\0' && *(ptr + 1) == ',')
@@ -3279,6 +3333,7 @@ parse_al_selectors(char        *str,
     /*                     delim1   delim2                         */
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
     delim1 = *(str + start);
+
     if (*ptr == '\0')
       delim2 = *(ptr - 1);
     else if (ptr > str + start + 2)
@@ -3377,6 +3432,7 @@ parse_sed_like_string(sed_t *sed)
   sed->global = sed->visual = icase = (unsigned char)0;
 
   index = 1;
+
   while ((c = *(last_sep_pos + index)) != '\0')
   {
     if (c == 'g')
@@ -3462,6 +3518,7 @@ build_repl_string(char    *orig,
       switch (*repl)
       {
         case '\\':
+
           if (special)
           {
             BUF_PUSH(str, '\\');
@@ -3469,6 +3526,7 @@ build_repl_string(char    *orig,
           }
           else
             special = 1;
+
           break;
 
         case '1':
@@ -3480,6 +3538,7 @@ build_repl_string(char    *orig,
         case '7':
         case '8':
         case '9':
+
           if (special)
           {
             if ((*repl) - '0' <= subs_nb)
@@ -3498,15 +3557,18 @@ build_repl_string(char    *orig,
               *error = 1;
               break;
             }
+
             special = 0;
           }
           else
           {
             BUF_PUSH(str, *repl);
           }
+
           break;
 
         case '0':
+
           if (special)
           {
             long delta = match_end - match_start;
@@ -3524,9 +3586,11 @@ build_repl_string(char    *orig,
             BUF_PUSH(str, *repl);
             special = 0;
           }
+
           break;
 
         case '&':
+
           if (!special)
           {
             long delta = match_end - match_start;
@@ -3542,12 +3606,14 @@ build_repl_string(char    *orig,
             BUF_PUSH(str, '&');
             special = 0;
           }
+
           break;
 
         default:
           BUF_PUSH(str, *repl);
           special = 0;
       }
+
       repl++;
     }
 
@@ -3677,6 +3743,7 @@ replace(char *orig, sed_t *sed)
     }
 
     subs_max = 0;
+
     for (i = 0; i < 10; i++)
     {
       size_t start;
@@ -3707,6 +3774,7 @@ replace(char *orig, sed_t *sed)
         subs_max++;
       }
     }
+
     if (m[0].rm_eo > 0)
       p += m[0].rm_eo;
     else
@@ -3746,6 +3814,7 @@ strip_ansi_color(char *s, toggle_t *toggles, misc_t *misc)
         *s++ = ' '; /* Non printable character -> ' '. */
       else
         *s++ = misc->invalid_char_substitute;
+
       p++;
     }
     /* No ESC char, we can move on. */
@@ -3776,17 +3845,20 @@ set_matching_flag(void *elem)
     size_t pos;
 
     pos = *(size_t *)(node->data);
+
     if (word_a[pos].is_selectable)
       word_a[pos].is_matching = 1;
 
     target = get_sorted_array_target_pos(matching_words_da,
                                          BUF_LEN(matching_words_da),
                                          pos);
+
     if (target >= 0)
       BUF_INSERT(matching_words_da, target, pos);
 
     node = node->next;
   }
+
   return 1;
 }
 
@@ -3824,11 +3896,13 @@ tst_search_cb(void *elem)
     target = get_sorted_array_target_pos(matching_words_da,
                                          BUF_LEN(matching_words_da),
                                          pos);
+
     if (target >= 0)
       BUF_INSERT(matching_words_da, target, pos);
 
     node = node->next;
   }
+
   return 1; /* OK. */
 }
 
@@ -3892,6 +3966,7 @@ get_scancode(unsigned char *s, size_t max, int is_utf8)
       s[1] = c;
 
       i = 2;
+
       while (i < max && (c = my_fgetc(stdin)) != EOF)
         s[i++] = c;
     }
@@ -4099,6 +4174,7 @@ expand(char       *src,
           break;
 
         default:
+
           if (my_isprint((unsigned char)c))
           {
             if (c != ' ')
@@ -4116,6 +4192,7 @@ expand(char       *src,
               *all_spaces = 0;
             }
           }
+
           len++;
       }
   }
@@ -4321,6 +4398,7 @@ read_word(FILE          *input,
         size_t pos;
 
         pos = strlen(buffer);
+
         while (pos > 0)
           my_ungetc(buffer[--pos], input);
       }
@@ -4594,6 +4672,7 @@ set_color(term_t *term, toggle_t *toggles, int color, char type)
       fallback_count = term->colors < 8 ? term->colors : 8;
 
     color = rgb_to_palette(rgb, fallback_count);
+
     if (color < 0)
       return;
 
@@ -4686,6 +4765,7 @@ right_margin_putp(char       *s1,
     long i;
 
     fputc('\r', stdout);
+
     for (i = 0; i < offset + win->max_width + 1; i++)
       (void)tputs(TPARM1(cursor_right), 1, outch);
   }
@@ -4765,6 +4845,7 @@ disp_hbar(win_t      *win,
       s = "#";
 
     (void)tputs(TPARM2(column_address, pos1 + 1), 1, outch);
+
     for (i = pos1 + 1; i <= pos2 + 1; i++)
       fputs(s, stdout);
 
@@ -4799,6 +4880,7 @@ disp_hbar(win_t      *win,
 
     fputs("\r", stdout);
     (void)tputs(TPARM2(cursor_right, 1), 1, outch);
+
     for (i = 0; i < pos1; i++)
       (void)tputs(TPARM1(cursor_right), 1, outch);
 
@@ -4879,6 +4961,7 @@ get_message_lines(char       *message,
     /* pattern to correctly evaluate the length of each line.    */
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""" */
     p = str;
+
     while ((p = strstr(p, "\\[")) != NULL)
       if (sscanf(p, "\\[%32[^]]]%n", dummy, &len) == 1)
       {
@@ -4923,6 +5006,7 @@ get_message_lines(char       *message,
     /* pattern to correctly evaluate the length of each line.    */
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""" */
     p = ptr;
+
     while ((p = strstr(p, "\\[")) != NULL)
       if (sscanf(p, "\\[%32[^]]]%n", dummy, &len) == 1)
       {
@@ -4939,6 +5023,7 @@ get_message_lines(char       *message,
                         | charset chars is 1.                          */
 
     n -= patterns_len;
+
     if (n > *message_max_width)
       *message_max_width = n;
 
@@ -4962,6 +5047,7 @@ set_win_start_end(win_t *win, long current, long last)
   long cur_line, end_line;
 
   cur_line = line_nb_of_word_a[current];
+
   if (cur_line == last)
     win->end = count - 1;
   else
@@ -4977,6 +5063,7 @@ set_win_start_end(win_t *win, long current, long last)
         win->end = first_word_in_line_a[last];
     }
   }
+
   end_line = line_nb_of_word_a[win->end];
 
   if (end_line < win->max_lines)
@@ -5019,6 +5106,7 @@ build_metadata(term_t *term, long count, win_t *win, langinfo_t *langinfo)
   }
 
   tab_count = 0;
+
   while (i < count)
   {
     word_len = my_strlen(word_a[i].str);
@@ -5155,6 +5243,7 @@ disp_matching_word_cursor(long        pos,
   (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
 
   (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
   if (word_a[pos].tag_id > 0)
   {
     if (marked == -1)
@@ -5181,6 +5270,7 @@ disp_matching_word_cursor(long        pos,
         /* Set the buffer display attribute. */
         /* """"""""""""""""""""""""""""""""" */
         (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
         if (err)
           apply_attr(term, toggles, win->match_err_text_attr);
         else
@@ -5211,6 +5301,7 @@ disp_matching_word_cursor(long        pos,
         /* Set the search cursor attribute. */
         /* """""""""""""""""""""""""""""""" */
         (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
         if (word_a[pos].tag_id > 0)
         {
           if (marked == -1)
@@ -5303,6 +5394,7 @@ disp_matching_word(long        pos,
         /* Set the buffer display attribute. */
         /* """"""""""""""""""""""""""""""""" */
         (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
         if (!is_current)
         {
           if (err)
@@ -5326,6 +5418,7 @@ disp_matching_word(long        pos,
         /* Set the search cursor attribute. */
         /* """""""""""""""""""""""""""""""" */
         (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
         if (!is_current)
         {
           if (err)
@@ -5362,6 +5455,7 @@ disp_matching_word(long        pos,
       fputs(p, stdout);
     else
       printf("%.*s", (int)(np - p), p);
+
     p = np;
   }
 }
@@ -5582,6 +5676,7 @@ disp_word(long           pos,
         fputs(tmp_base_word, stdout);
       }
     }
+
     (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
   }
   else
@@ -5620,6 +5715,7 @@ disp_word(long           pos,
       /* padding for all words is set.                         */
       /* """"""""""""""""""""""""""""""""""""""""""""""""""""" */
       (void)tputs(TPARM1(exit_attribute_mode), 1, outch);
+
       if (daccess.padding == 'a')
         for (i = 0; i < daccess.flength; i++)
           fputc(' ', stdout);
@@ -5751,12 +5847,14 @@ disp_message(ll_t       *message_lines_list,
     return;
 
   win->message_lines = message_lines_list->len;
+
   if (win->message_lines > term->nlines - 2)
   {
     win->message_lines = term->nlines - 2;
     win->max_lines     = term->nlines - win->message_lines - 1;
     cut                = 1;
   }
+
   win->message_lines++;
 
   /* Deactivate the periodic timer to prevent the interruptions to corrupt */
@@ -6093,6 +6191,7 @@ disp_lines(win_t         *win,
   if (win->offset > 0)
   {
     long i;
+
     for (i = 0; i < win->offset; i++)
       fputc(' ', stdout);
   }
@@ -6130,6 +6229,7 @@ disp_lines(win_t         *win,
         long wi;
 
         wi = first_word_in_line_a[lines_disp + first_line - 1];
+
         while (wi < current && !word_a[wi].is_selectable)
           wi++;
 
@@ -6212,6 +6312,7 @@ disp_lines(win_t         *win,
     if (i == count - 1 || word_a[i + 1].start == 0)
     {
       (void)tputs(TPARM1(clr_eol), 1, outch);
+
       if (lines_disp < win->max_lines)
       {
         /* If we have more than one line to display. */
@@ -6310,6 +6411,7 @@ disp_lines(win_t         *win,
           if (win->offset > 0)
           {
             long i;
+
             for (i = 0; i < win->offset; i++)
               fputc(' ', stdout);
           }
@@ -6374,6 +6476,7 @@ disp_lines(win_t         *win,
                               win,
                               lines_disp,
                               win->offset);
+
           break;
         }
       }
@@ -6509,6 +6612,7 @@ sig_handler(int s)
     /* resizing.                                                           */
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
     case SIGALRM:
+
       if (timeout.initial_value > 0)
         got_timeout_tick = 1;
 
@@ -6622,6 +6726,7 @@ select_ending_matches(win_t         *win,
       ptr = str + strlen(str);
 
       nb = 0;
+
       if (langinfo->utf8)
         ptr = utf8_prev(str, ptr);
       else if (ptr > str)
@@ -6850,6 +6955,7 @@ move_left(win_t         *win,
         for (wi = win->start - 1; wi >= 0 && word_a[wi].start != 0; wi--)
         {
         }
+
         win->start = wi;
 
         if (word_a[wi].str != NULL)
@@ -6860,6 +6966,7 @@ move_left(win_t         *win,
           for (wi = win->end + 2; wi < count - 1 && word_a[wi].start != 0; wi++)
           {
           }
+
           if (word_a[wi].str != NULL)
             win->end = wi;
         }
@@ -6889,6 +6996,7 @@ move_left(win_t         *win,
         else if (word_a[current - 1].start < win->first_column)
           win->first_column = word_a[current - 1].start;
       }
+
       current--;
     }
     else
@@ -6902,6 +7010,7 @@ move_left(win_t         *win,
   {
     current    = old_current;
     win->start = old_start;
+
     if (win->col_mode || win->line_mode)
       win->first_column = old_first_column;
   }
@@ -6964,6 +7073,7 @@ shift_left(win_t         *win,
   /* Make sure the word under the cursor remains visible. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""" */
   len = term->ncolumns - 3;
+
   if (word_a[current].end >= len + word_a[pos].start)
     return;
 
@@ -7023,6 +7133,7 @@ move_right(win_t         *win,
           for (wi = win->end + 2; wi < count - 1 && word_a[wi].start != 0; wi++)
           {
           }
+
           if (word_a[wi].str != NULL)
             win->end = wi;
         }
@@ -7065,6 +7176,7 @@ move_right(win_t         *win,
           }
         }
       }
+
       current++;
     }
     else
@@ -7078,6 +7190,7 @@ move_right(win_t         *win,
   {
     current    = old_current;
     win->start = old_start;
+
     if (win->col_mode || win->line_mode)
       win->first_column = old_first_column;
   }
@@ -7208,6 +7321,7 @@ find_best_word_upwards(long last_word, long s, long e)
   /* less or equal to the source word starting position.         */
   /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   cursor = last_word;
+
   while (word_a[cursor].start > s)
     cursor--;
 
@@ -7236,6 +7350,7 @@ find_best_word_upwards(long last_word, long s, long e)
   if (!word_a[current].is_selectable)
   {
     index = 0;
+
     while (word_a[current - index].start > 0
            && !word_a[current - index].is_selectable)
       index++;
@@ -7248,6 +7363,7 @@ find_best_word_upwards(long last_word, long s, long e)
     else
     {
       index = 0;
+
       while (current + index < last_word
              && !word_a[current + index].is_selectable)
         index++;
@@ -7283,6 +7399,7 @@ find_best_word_downwards(long last_word, long s, long e)
   /* less or equal than the source word starting position.       */
   /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   cursor = last_word;
+
   while (word_a[cursor].start > s)
     cursor--;
 
@@ -7316,6 +7433,7 @@ find_best_word_downwards(long last_word, long s, long e)
   if (!word_a[current].is_selectable)
   {
     index = 0;
+
     while (word_a[current - index].start > 0
            && !word_a[current - index].is_selectable)
       index++;
@@ -7328,6 +7446,7 @@ find_best_word_downwards(long last_word, long s, long e)
     else
     {
       index = 0;
+
       while (current + index < last_word
              && !word_a[current + index].is_selectable)
         index++;
@@ -8354,6 +8473,7 @@ gutter_action(char  *ctx_name,
                   param);
           fatal_ctx(ctx_name);
         }
+
         offset += mblength;
       }
     else
@@ -8366,6 +8486,7 @@ gutter_action(char  *ctx_name,
 
     free(gutter);
   }
+
   win->col_sep = 1; /* Activate the gutter. */
 }
 
@@ -8553,6 +8674,7 @@ special_level_action(char  *ctx_name,
   int      i;
 
   special_pattern[opt - '1'] = xstrdup(values[0]);
+
   if (!utf8_interpret(special_pattern[opt - '1'],
                       langinfo->utf8,
                       '\0',
@@ -8739,6 +8861,7 @@ attributes_action(char  *ctx_name,
     attr = *init_attr;
 
     i = 0;
+
     while (attr_infos[i].flag != NULL)
     {
       if (strncmp(values[a], attr_infos[i].prefix, attr_infos[i].prefix_len)
@@ -8758,8 +8881,10 @@ attributes_action(char  *ctx_name,
         break; /* We have found a matching prefix, *
                 | no need to continue.             */
       }
+
       i++;
     }
+
     if (attr_infos[i].flag == NULL)
     {
       fprintf(stderr, "%s: Bad attribute prefix in %s\n", param, values[a]);
@@ -8827,6 +8952,7 @@ limits_action(char  *ctx_name,
     {
       case 'l': /* word length. */
         val = strtol(p, &endptr, 0);
+
         if (errno == ERANGE || (val == 0 && errno != 0) || endptr == p
             || *endptr != '\0')
         {
@@ -8837,10 +8963,12 @@ limits_action(char  *ctx_name,
         }
         else
           limits->word_length = val;
+
         break;
 
       case 'w': /* max number of words. */
         val = strtol(p, &endptr, 0);
+
         if (errno == ERANGE || (val == 0 && errno != 0) || endptr == p
             || *endptr != '\0')
         {
@@ -8849,10 +8977,12 @@ limits_action(char  *ctx_name,
         }
         else
           limits->words = val;
+
         break;
 
       case 'c': /* max number of words. */
         val = strtol(p, &endptr, 0);
+
         if (errno == ERANGE || (val == 0 && errno != 0) || endptr == p
             || *endptr != '\0')
         {
@@ -8861,6 +8991,7 @@ limits_action(char  *ctx_name,
         }
         else
           limits->cols = val;
+
         break;
 
       default:
@@ -9244,6 +9375,7 @@ da_options_action(char  *ctx_name,
                   param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'r': /* Right char. */
@@ -9281,9 +9413,11 @@ da_options_action(char  *ctx_name,
                   param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'a': /* Alignment. */
+
         if (strprefix("left", value + 2))
           daccess.alignment = 'l';
         else if (strprefix("right", value + 2))
@@ -9296,9 +9430,11 @@ da_options_action(char  *ctx_name,
                   param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'p': /* Padding. */
+
         if (strprefix("all", value + 2))
           daccess.padding = 'a';
         else if (strprefix("included", value + 2))
@@ -9308,27 +9444,33 @@ da_options_action(char  *ctx_name,
           fprintf(stderr, "%s: Bad value after p:\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'w': /* Width. */
+
         if (sscanf(value + 2, "%d%n", &daccess.length, &pos) != 1)
         {
           fprintf(stderr, "%s: Bad value after w:\n", param);
           fatal_ctx(ctx_name);
         }
+
         if (value[pos + 2] != '\0')
         {
           fprintf(stderr, "%s: Bad value after w:\n", param);
           fatal_ctx(ctx_name);
         }
+
         if (daccess.length <= 0 || daccess.length > 5)
         {
           fprintf(stderr, "%s: w sub-option must be between 1 and 5\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'o': /* Start offset. */
+
         if (sscanf(value + 2, "%zu%n+", &daccess.offset, &pos) == 1)
         {
           if (value[pos + 2] == '+')
@@ -9356,21 +9498,25 @@ da_options_action(char  *ctx_name,
         break;
 
       case 'n': /* Number of digits to extract. */
+
         if (sscanf(value + 2, "%d%n", &daccess.size, &pos) != 1)
         {
           fprintf(stderr, "%s: Bad value after n:\n", param);
           fatal_ctx(ctx_name);
         }
+
         if (value[pos + 2] != '\0')
         {
           fprintf(stderr, "%s: Bad value after n:\n", param);
           fatal_ctx(ctx_name);
         }
+
         if (daccess.size <= 0 || daccess.size > 5)
         {
           fprintf(stderr, "n sub-option must have a value between 1 and 5.\n");
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'i': /* Number of UTF-8 characters to ignore after the *
@@ -9380,14 +9526,17 @@ da_options_action(char  *ctx_name,
           fprintf(stderr, "%s: Bad value after i:\n", param);
           fatal_ctx(ctx_name);
         }
+
         if (value[pos + 2] != '\0')
         {
           fprintf(stderr, "%s: Bad value after i:\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'f': /* Follow. */
+
         if (strprefix("yes", value + 2))
           daccess.follow = 'y';
         else if (strprefix("no", value + 2))
@@ -9397,9 +9546,11 @@ da_options_action(char  *ctx_name,
           fprintf(stderr, "%s: Bad value after f:\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'm': /* Possibly number missing embedded numbers. */
+
         if (strprefix("yes", value + 2))
           daccess.missing = 'y';
         else if (strprefix("no", value + 2))
@@ -9409,6 +9560,7 @@ da_options_action(char  *ctx_name,
           fprintf(stderr, "%s: Bad value after m:\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 'd': /* Decorate. */
@@ -9446,6 +9598,7 @@ da_options_action(char  *ctx_name,
                   param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       case 's': /* Start index. */
@@ -9466,6 +9619,7 @@ da_options_action(char  *ctx_name,
       break;
 
       case 'h': /* Head. */
+
         if (strprefix("trim", value + 2))
           daccess.head = 't';
         else if (strprefix("cut", value + 2))
@@ -9477,6 +9631,7 @@ da_options_action(char  *ctx_name,
           fprintf(stderr, "%s: Bad value after :h\n", param);
           fatal_ctx(ctx_name);
         }
+
         break;
 
       default:
@@ -9534,6 +9689,7 @@ forgotten_action(char  *ctx_name,
 
   errno = 0;
   val   = strtol(p, &endptr, 0);
+
   if (errno == ERANGE || (val == 0 && errno != 0) || endptr == p
       || *endptr != '\0')
   {
@@ -9584,11 +9740,13 @@ button_action(char  *ctx_name,
     errno = 0;
     p     = values[i];
     val   = strtol(p, &endptr, 0);
+
     if (errno == ERANGE || endptr == p || *endptr != '\0' || val < 1 || val > 3)
     {
       fprintf(stderr, "%s: Invalid button number.\n", values[0]);
       fatal_ctx(ctx_name);
     }
+
     mouse->button[(int)val - 1] = ind + 1;
   }
 }
@@ -9613,8 +9771,10 @@ double_click_action(char  *ctx_name,
 
   errno = 0;
   val   = strtol(p, &endptr, 0);
+
   if (errno == ERANGE || endptr == p || *endptr != '\0')
     return; /* default value (150 ~ 1/6.66th second) is set in main(). */
+
   if (val == 0)
     *ddc = 1; /* disable double_click; */
   else if (val >= 100 && val <= 500)
@@ -10334,6 +10494,7 @@ main(int argc, char *argv[])
     while (charset_ptr->charset != 0 && !iso_charset)
     {
       unsigned long offset = 0;
+
       while (charset_ptr->names[offset] != NULL)
       {
         if (my_strcasecmp(charset, charset_ptr->names[offset]) == 0)
@@ -10342,8 +10503,10 @@ main(int argc, char *argv[])
           is_supported_charset = 1;
           break;
         }
+
         offset++;
       }
+
       charset_ptr++;
     }
 
@@ -10433,6 +10596,7 @@ main(int argc, char *argv[])
   else
   {
     term.colors = tigetnum("colors");
+
     if (term.colors < 0)
       term.colors = 0;
   }
@@ -10449,6 +10613,7 @@ main(int argc, char *argv[])
   /* even in a pipe.                                          */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   old_fd0 = dup(0);
+
   if (old_fd0 == -1)
   {
     fprintf(stderr, "Cannot save the standard input file descriptor.\n");
@@ -10458,6 +10623,7 @@ main(int argc, char *argv[])
   old_stdin = freopen("/dev/tty", "r", stdin);
 
   old_fd1 = dup(1);
+
   if (old_fd1 == -1)
   {
     fprintf(stderr, "Cannot save the standard output file descriptor.\n");
@@ -11302,6 +11468,7 @@ main(int argc, char *argv[])
   if (nb_rem_args == 1)
   {
     input_file = fopen_safe(rem_args[0], "r");
+
     if (input_file == NULL)
     {
       fprintf(stderr,
@@ -11317,8 +11484,10 @@ main(int argc, char *argv[])
     fprintf(stderr, "Extra arguments detected:\n");
 
     fprintf(stderr, "%s", rem_args[1]);
+
     for (int i = 2; i < nb_rem_args; i++)
       fprintf(stderr, ", %s", rem_args[i]);
+
     fprintf(stderr, ".\n");
     fatal();
   }
@@ -11459,6 +11628,7 @@ main(int argc, char *argv[])
     {
       if (term.has_bold)
         win.cursor_on_marked_attr.bold = 1;
+
       if (term.has_italic)
         win.cursor_on_marked_attr.italic = 1;
 
@@ -11884,6 +12054,7 @@ main(int argc, char *argv[])
   /* Parse the list of characters to be zapped (option -z). */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""" */
   zapped_characters_list = ll_new();
+
   if (zg != NULL)
   {
     int   len;
@@ -12154,6 +12325,7 @@ main(int argc, char *argv[])
 
         exit(EXIT_FAILURE);
       }
+
       if ((!include_visual_only || !exclude_visual_only)
           && ((sed_t *)(node->data))->visual)
       {
@@ -12179,6 +12351,7 @@ main(int argc, char *argv[])
 
         exit(EXIT_FAILURE);
       }
+
       if (!include_visual_only && ((sed_t *)(node->data))->visual)
         include_visual_only = 1;
 
@@ -12200,6 +12373,7 @@ main(int argc, char *argv[])
 
         exit(EXIT_FAILURE);
       }
+
       if (!exclude_visual_only && ((sed_t *)(node->data))->visual)
         exclude_visual_only = 1;
 
@@ -12217,6 +12391,7 @@ main(int argc, char *argv[])
     attr_elem_t *elem;
 
     rows_filter_type = UNKNOWN_FILTER;
+
     while (node_selector != NULL)
     {
       char *unparsed;
@@ -12260,6 +12435,7 @@ main(int argc, char *argv[])
 
       free(unparsed);
     }
+
     optimize_an_interval_list(inc_row_interval_list);
     optimize_an_interval_list(exc_row_interval_list);
     optimize_an_interval_list(al_row_interval_list);
@@ -12269,6 +12445,7 @@ main(int argc, char *argv[])
     if (at_row_interval_list != NULL)
     {
       node = at_row_interval_list->head;
+
       while (node)
       {
         elem = node->data;
@@ -12391,6 +12568,7 @@ main(int argc, char *argv[])
     if (at_col_interval_list != NULL)
     {
       node = at_col_interval_list->head;
+
       while (node)
       {
         elem = node->data;
@@ -12528,6 +12706,7 @@ main(int argc, char *argv[])
       while (node != NULL)
       {
         tmp = xstrdup(word);
+
         if (replace(word, (sed_t *)(node->data)))
         {
 
@@ -12564,6 +12743,7 @@ main(int argc, char *argv[])
     /* Check if the word is special. */
     /* """"""""""""""""""""""""""""" */
     special_level = 0;
+
     for (index = 0; index < 9; index++)
     {
       if (special_pattern[index] != NULL
@@ -12607,6 +12787,7 @@ main(int argc, char *argv[])
         if (inc_interval_node && line_count > inc_interval->high)
         {
           inc_interval_node = inc_interval_node->next;
+
           if (inc_interval_node)
             inc_interval = (interval_t *)inc_interval_node->data;
         }
@@ -12614,6 +12795,7 @@ main(int argc, char *argv[])
         if (exc_interval_node && line_count > exc_interval->high)
         {
           exc_interval_node = exc_interval_node->next;
+
           if (exc_interval_node)
             exc_interval = (interval_t *)exc_interval_node->data;
         }
@@ -12656,6 +12838,7 @@ main(int argc, char *argv[])
         while (row_regex_node != NULL)
         {
           row_re = row_regex_node->data;
+
           if (regexec(row_re, word, (int)0, NULL, 0) == 0)
           {
             long c = count - 1;
@@ -12699,6 +12882,7 @@ main(int argc, char *argv[])
         while (row_regex_node != NULL)
         {
           row_re = row_regex_node->data;
+
           if (regexec(row_re, word, (int)0, NULL, 0) == 0)
           {
             long c = count - 1;
@@ -12855,6 +13039,7 @@ main(int argc, char *argv[])
                 /* Mark non selectable the items above in the column. */
                 /* '''''''''''''''''''''''''''''''''''''''''''''''''' */
                 ci = 0;
+
                 for (wi = 0; wi < count; wi++)
                 {
                   if (ci == col_index - 1)
@@ -12865,6 +13050,7 @@ main(int argc, char *argv[])
                   else
                     ci++;
                 }
+
                 break;
               }
 
@@ -12898,6 +13084,7 @@ main(int argc, char *argv[])
     /* Initialize the alignment information of each column to be 'left'. */
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
     col_attrs = xmalloc((cols_number + 1) * sizeof(attrib_t *));
+
     for (long ci = 0; ci < cols_number; ci++)
       col_attrs[ci] = NULL;
 
@@ -12924,7 +13111,9 @@ main(int argc, char *argv[])
       /* ''''''''''''''''''''''''''''''''''''''''''' */
       if (is_first && count > 0)
         word_a[count - 1].is_last = 1;
+
       word_a[count].is_last = is_last;
+
       if (is_last)
         col_index = 0;
     }
@@ -12977,6 +13166,7 @@ main(int argc, char *argv[])
   /*   word search (each node pf the TST will contain an UTF-8 character).  */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   col_index = 0;
+
   for (wi = 0; wi < count; wi++)
   {
     char   *unaltered_word;
@@ -13005,18 +13195,22 @@ main(int argc, char *argv[])
             break;
 
           case SOFT_EXCLUDE_MARK:
+
             if (word_a[wi].is_selectable == SOFT_EXCLUDE_MARK
                 || word_a[wi].is_selectable == SOFT_INCLUDE_MARK)
               word_a[wi].is_selectable = EXCLUDE_MARK;
             else
               word_a[wi].is_selectable = INCLUDE_MARK;
+
             break;
 
           case SOFT_INCLUDE_MARK:
+
             if (word_a[wi].is_selectable == SOFT_EXCLUDE_MARK)
               word_a[wi].is_selectable = EXCLUDE_MARK;
             else
               word_a[wi].is_selectable = INCLUDE_MARK;
+
             break;
         }
       }
@@ -13268,8 +13462,10 @@ main(int argc, char *argv[])
         if (daccess.padding == 'a')
         {
           char *tmp = xmalloc(strlen(word->str) + 4 + daccess.length);
+
           for (i = 0; i < daccess.flength; i++)
             tmp[i] = ' ';
+
           my_strcpy(tmp + daccess.flength, word->str);
           free(word->str);
           word->str = tmp;
@@ -13301,6 +13497,7 @@ main(int argc, char *argv[])
         while (node != NULL)
         {
           tmp = xstrndup(word->str, daccess.flength);
+
           if (replace(word->str + daccess.flength, (sed_t *)(node->data)))
           {
 
@@ -13341,6 +13538,7 @@ main(int argc, char *argv[])
         while (node != NULL)
         {
           tmp = xstrndup(word->str, daccess.flength);
+
           if (replace(word->str + daccess.flength, (sed_t *)(node->data)))
           {
 
@@ -13355,6 +13553,7 @@ main(int argc, char *argv[])
             if (((sed_t *)(node->data))->stop)
               break;
           }
+
           *word_buffer = '\0';
           node         = node->next;
           free(tmp);
@@ -13450,6 +13649,7 @@ main(int argc, char *argv[])
         if (s > cols_max_size)
           cols_max_size = s;
       }
+
       /* Update the size of the longest expanded word. */
       /* """"""""""""""""""""""""""""""""""""""""""""" */
       word_real_max_size = cols_real_max_size + 1;
@@ -13534,6 +13734,7 @@ main(int argc, char *argv[])
     else /* Column mode. */
     {
       min_size = (term.ncolumns - 2) / cols_number;
+
       if (min_size < cols_max_size)
         min_size = cols_max_size;
 
@@ -13549,6 +13750,7 @@ main(int argc, char *argv[])
     long offset;
 
     offset = 0;
+
     for (wi = 0; wi < count - offset; wi++)
     {
       long len;
@@ -13580,6 +13782,7 @@ main(int argc, char *argv[])
       if (offset > 0)
         word_a[wi] = word_a[wi + offset];
     }
+
     count -= offset;
   }
 
@@ -13615,6 +13818,7 @@ main(int argc, char *argv[])
     /* """"""""""""""""""""""""""""""""""""""""""""""""""""" */
     win.max_width      = 0;
     win.real_max_width = 0;
+
     for (col_index = 0; col_index < cols_number; col_index++)
     {
       if (win.max_width + col_max_size[col_index] + 1 <= term.ncolumns - 2)
@@ -13624,6 +13828,7 @@ main(int argc, char *argv[])
     }
 
     col_index = 0;
+
     for (wi = 0; wi < count; wi++)
     {
       long        s1, s2;
@@ -13651,6 +13856,7 @@ main(int argc, char *argv[])
         while (node) /* For each RE in the list. */
         {
           re = *(regex_t *)(node->data);
+
           if (regexec(&re, word_a[wi].str + daccess.flength, (int)0, NULL, 0)
               == 0)
           {
@@ -13675,14 +13881,17 @@ main(int argc, char *argv[])
                 continue;
 
               n = (*interval_list_a[j])->head;
+
               while (n)
               {
                 inter = *(interval_t *)(n->data);
+
                 if (col_index >= inter.low && col_index <= inter.high)
                 {
                   already_aligned = 1; /* This column is already aligned. */
                   break;
                 }
+
                 n = n->next;
               }
             }
@@ -13698,6 +13907,7 @@ main(int argc, char *argv[])
               ll_append(*interval_list_a[i], interval);
             }
           }
+
           node = node->next;
         }
       }
@@ -13713,15 +13923,18 @@ main(int argc, char *argv[])
         ll_node_t   *interval_node;
 
         node = at_col_regex_list->head;
+
         while (node)
         {
           elem = node->data;
           attr = elem->attr;
 
           regex_node = elem->list->head;
+
           while (regex_node)
           {
             re = *(regex_t *)(regex_node->data);
+
             if (regexec(&re, word_a[wi].str + daccess.flength, (int)0, NULL, 0)
                 == 0)
             {
@@ -13758,8 +13971,10 @@ main(int argc, char *argv[])
                 ll_append(at_col_interval_list, new_elem);
               }
             }
+
             regex_node = regex_node->next;
           }
+
           node = node->next;
         }
       }
@@ -13790,6 +14005,7 @@ main(int argc, char *argv[])
       else
         col_index++;
     }
+
     optimize_an_interval_list(al_col_interval_list);
     optimize_an_interval_list(ar_col_interval_list);
     optimize_an_interval_list(ac_col_interval_list);
@@ -13801,6 +14017,7 @@ main(int argc, char *argv[])
     if (tab_max_size < min_size)
     {
       tab_max_size = min_size;
+
       if (tab_max_size > tab_real_max_size)
         tab_real_max_size = tab_max_size;
     }
@@ -13810,6 +14027,7 @@ main(int argc, char *argv[])
       long s1, s2;
 
       s1 = (long)strlen(word_a[wi].str);
+
       if (langinfo.utf8)
         s2 = utf8_strwidth((unsigned char *)(word_a[wi].str), s1);
       else
@@ -14006,6 +14224,7 @@ main(int argc, char *argv[])
         if (cur_col_interval_node_a[i] != NULL)
         {
           interval = *(interval_t *)(cur_col_interval_node_a[i]->data);
+
           if (aligned_a[col_index] == 'N' && col_index >= interval.low
               && col_index <= interval.high)
           {
@@ -14020,6 +14239,7 @@ main(int argc, char *argv[])
           else if (col_index > interval.high)
             cur_col_interval_node_a[i] = cur_col_interval_node_a[i]->next;
         }
+
         if (word_a[wi].is_last && col_interval_list_a[i] != NULL)
           cur_col_interval_node_a[i] = col_interval_list_a[i]->head;
       }
@@ -14033,10 +14253,12 @@ main(int argc, char *argv[])
         if (cur_row_interval_node_a[i] != NULL)
         {
           interval = *(interval_t *)(cur_row_interval_node_a[i]->data);
+
           if (row_alignment == AL_NONE && row_index >= interval.low
               && row_index <= interval.high)
           {
             row_alignment = alignment_a[i];
+
             if (aligned_a[col_index] == 'N')
               alignment = alignment_a[i];
           }
@@ -14058,6 +14280,7 @@ main(int argc, char *argv[])
                 && regexec(re, tstr, (int)0, NULL, 0) == 0)
             {
               row_alignment = alignment_a[i];
+
               if (aligned_a[col_index] == 'N')
                 alignment = alignment_a[i];
 
@@ -14065,6 +14288,7 @@ main(int argc, char *argv[])
               /* right, left or centre.                            */
               /* ''''''''''''''''''''''''''''''''''''''''''''''''' */
               long j = wi;
+
               while (j > 0 && !word_a[j - 1].is_last)
               {
                 j--;
@@ -14148,6 +14372,7 @@ main(int argc, char *argv[])
         if (at_row_interval_list != NULL)
         {
           attr_elem_node = at_row_interval_list->head;
+
           while (attr_elem_node != NULL)
           {
             attr_elem = attr_elem_node->data;
@@ -14158,30 +14383,37 @@ main(int argc, char *argv[])
             while (node)
             {
               interval = node->data;
+
               if (row_index >= interval->low && row_index <= interval->high)
               {
                 word_a[wi].iattr = attr;
                 goto early_row_exit;
               }
+
               node = node->next;
             }
+
             attr_elem_node = attr_elem_node->next;
           }
         }
+
       early_row_exit:
 
         if (at_col_interval_list != NULL)
         {
           attr_elem_node = at_col_interval_list->head;
+
           while (attr_elem_node != NULL)
           {
             attr_elem = attr_elem_node->data;
             attr      = attr_elem->attr;
             list      = attr_elem->list; /* Cannot be null by construction. */
             node      = list->head;
+
             while (node)
             {
               interval = node->data;
+
               if (col_index >= interval->low && col_index <= interval->high)
               {
                 if (word_a[wi].iattr == NULL || toggles.cols_first)
@@ -14197,25 +14429,31 @@ main(int argc, char *argv[])
                   goto early_col_exit;
                 }
               }
+
               node = node->next;
             }
+
             attr_elem_node = attr_elem_node->next;
           }
         }
+
       early_col_exit:
 
         if (at_row_regex_list != NULL)
         {
           attr_elem_node = at_row_regex_list->head;
+
           while (attr_elem_node != NULL)
           {
             attr_elem = attr_elem_node->data;
             attr      = attr_elem->attr;
             list      = attr_elem->list; /* Cannot be null by construction. */
             node      = list->head;
+
             while (node)
             {
               re = *(regex_t *)(node->data);
+
               if (regexec(&re,
                           word_a[wi].str + daccess.flength,
                           (int)0,
@@ -14224,6 +14462,7 @@ main(int argc, char *argv[])
                   == 0)
               {
                 col_index = 0;
+
                 while (wi > 0 && !word_a[wi - 1].is_last)
                   wi--;
 
@@ -14238,11 +14477,14 @@ main(int argc, char *argv[])
 
                   if (word_a[wi].is_last)
                     break;
+
                   wi++;
                 }
               }
+
               node = node->next;
             }
+
             attr_elem_node = attr_elem_node->next;
           }
         }
@@ -14326,6 +14568,7 @@ main(int argc, char *argv[])
   /* Find the first selectable word (if any) in the input stream. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""""""""""""" */
   first_selectable = 0;
+
   while (first_selectable < count && !word_a[first_selectable].is_selectable)
     first_selectable++;
 
@@ -14341,6 +14584,7 @@ main(int argc, char *argv[])
   /* Else find the last selectable word in the input stream. */
   /* """"""""""""""""""""""""""""""""""""""""""""""""""""""" */
   last_selectable = count - 1;
+
   while (last_selectable > 0 && !word_a[last_selectable].is_selectable)
     last_selectable--;
 
@@ -14390,6 +14634,7 @@ main(int argc, char *argv[])
           target = get_sorted_array_target_pos(matching_words_da,
                                                BUF_LEN(matching_words_da),
                                                index);
+
           if (target >= 0)
             BUF_INSERT(matching_words_da, target, index);
         }
@@ -14407,6 +14652,7 @@ main(int argc, char *argv[])
     ll_node_t *node;
 
     list = tst_search(tst_word, pre_selection_index + 1);
+
     if (list != NULL)
     {
       long target;
@@ -14498,6 +14744,7 @@ main(int argc, char *argv[])
           target = get_sorted_array_target_pos(matching_words_da,
                                                BUF_LEN(matching_words_da),
                                                new_current);
+
           if (target >= 0)
             BUF_INSERT(matching_words_da, target, new_current);
         }
@@ -14524,6 +14771,7 @@ main(int argc, char *argv[])
   }
 
   old_fd1 = dup(1);
+
   if (old_fd1 == -1)
   {
     fprintf(stderr, "%s\n", strerror(errno));
@@ -14531,6 +14779,7 @@ main(int argc, char *argv[])
   }
 
   old_stdout = fdopen(old_fd1, "w");
+
   if (old_stdout == NULL)
   {
     fprintf(stderr, "%s\n", strerror(errno));
@@ -14585,6 +14834,7 @@ main(int argc, char *argv[])
   /* Force the display to start at a beginning of line. */
   /* """""""""""""""""""""""""""""""""""""""""""""""""" */
   get_cursor_position(&term.curs_line, &term.curs_column);
+
   if (term.curs_column > 1)
     puts("");
 
@@ -14914,6 +15164,7 @@ main(int argc, char *argv[])
         (void)tputs(TPARM1(clr_bol), 1, outch);
         (void)tputs(TPARM1(clr_eol), 1, outch);
       }
+
       (void)tputs(TPARM1(restore_cursor), 1, outch);
 
       /* Get new cursor position. */
@@ -15053,6 +15304,7 @@ main(int argc, char *argv[])
                      &win,
                      &langinfo);
       }
+
       /* The timeout has expired. */
       /* """""""""""""""""""""""" */
       if (timeout.remain == 0)
@@ -15126,12 +15378,14 @@ main(int argc, char *argv[])
       switch (buffer[0])
       {
         case 0x01: /* ^A */
+
           if (!help_mode && search_mode != NONE)
             goto khome;
 
           break;
 
         case 0x1a: /* ^Z */
+
           if (!help_mode && search_mode != NONE)
             goto kend;
 
@@ -15201,6 +15455,7 @@ main(int argc, char *argv[])
               /* """"""""""""""""""""""""""""""""""""""""""""""""""""""" */
               while (!BIT_ISSET(word_a[matching_words_da[i]].bitmap, mb_index))
                 mb_index--;
+
               mb_index++;
 
               /* ptr will point to the first non selected character */
@@ -15261,6 +15516,7 @@ main(int argc, char *argv[])
                   l          = 1;
                   *character = *ptr;
                 }
+
                 character[l] = '\0';
 
                 ptr += l;
@@ -15288,6 +15544,7 @@ main(int argc, char *argv[])
                         work_a[j] -= l;
                         work_mb_a[j]--;
                       }
+
                       break;
                     }
                     else
@@ -15382,6 +15639,7 @@ main(int argc, char *argv[])
               /* ending bracket "[201~".                    */
               /* """""""""""""""""""""""""""""""""""""""""" */
               n = scanf("%5c", eb);
+
               if (n == 5 && memcmp("[201~", eb, 5) == 0)
                 break;
             }
@@ -15688,12 +15946,14 @@ main(int argc, char *argv[])
                 (void)tputs(TPARM1(clr_eol), 1, outch);
                 (void)tputs(TPARM1(clr_bol), 1, outch);
               }
+
               (void)tputs(TPARM1(restore_cursor), 1, outch);
             }
             else
             {
               for (i = 1; i < nl + win.message_lines; i++)
                 (void)tputs(TPARM1(cursor_down), 1, outch);
+
               puts("");
             }
           }
@@ -15746,6 +16006,7 @@ main(int argc, char *argv[])
 
           if (help_mode)
             disp_help(&win, &term, &toggles, help_lines_da, fst_disp_help_line);
+
           break;
 
         case 'n':
@@ -15764,6 +16025,7 @@ main(int argc, char *argv[])
                                                BUF_LEN(matching_words_da),
                                                current,
                                                &matching_word_cur_index);
+
             if (pos >= 0)
               current = pos;
 
@@ -15786,6 +16048,7 @@ main(int argc, char *argv[])
                             &misc,
                             filler);
           }
+
           break;
 
         case 'N':
@@ -15803,6 +16066,7 @@ main(int argc, char *argv[])
                                                BUF_LEN(matching_words_da),
                                                current,
                                                &matching_word_cur_index);
+
             if (pos >= 0)
               current = pos;
           }
@@ -15873,6 +16137,7 @@ main(int argc, char *argv[])
                             &misc,
                             filler);
           }
+
           break;
 
         case 'S':
@@ -16016,6 +16281,7 @@ main(int argc, char *argv[])
           {
             for (i = 1; i < nl; i++)
               (void)tputs(TPARM1(cursor_down), 1, outch);
+
             puts("");
           }
 
@@ -16313,6 +16579,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'H':
+
           if (help_mode)
             break;
 
@@ -16377,6 +16644,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'h':
+
           if (help_mode)
             break;
 
@@ -16398,6 +16666,7 @@ main(int argc, char *argv[])
         /* shift the window to the left if possible. */
         /* """"""""""""""""""""""""""""""""""""""""" */
         case '<':
+
           if (help_mode)
             break;
 
@@ -16429,6 +16698,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'L':
+
           if (help_mode)
             break;
 
@@ -16487,6 +16757,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'l':
+
           if (help_mode)
             break;
 
@@ -16508,6 +16779,7 @@ main(int argc, char *argv[])
         /* shift the window to the left if possible. */
         /* """"""""""""""""""""""""""""""""""""""""" */
         case '>':
+
           if (help_mode)
             break;
 
@@ -16536,6 +16808,7 @@ main(int argc, char *argv[])
           goto kchome;
 
         case 'K':
+
           if (help_mode)
             break;
 
@@ -16559,6 +16832,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'k':
+
           if (search_mode == NONE)
           {
             if (help_mode)
@@ -16663,6 +16937,7 @@ main(int argc, char *argv[])
           goto kcend;
 
         case 'J':
+
           if (help_mode)
             break;
 
@@ -16686,6 +16961,7 @@ main(int argc, char *argv[])
           /* """"""""""""" */
 
         case 'j':
+
           if (search_mode == NONE)
           {
             if (help_mode)
@@ -16957,6 +17233,7 @@ main(int argc, char *argv[])
           break;
 
         kins:
+
           if (help_mode)
             break;
 
@@ -16983,9 +17260,11 @@ main(int argc, char *argv[])
                             &misc,
                             filler);
           }
+
           break;
 
         kdel:
+
           if (help_mode)
             break;
 
@@ -17014,9 +17293,11 @@ main(int argc, char *argv[])
                             &misc,
                             filler);
           }
+
           break;
 
         case 't':
+
           if (help_mode)
             break;
 
@@ -17056,9 +17337,11 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case 'u':
+
           if (help_mode)
             break;
 
@@ -17090,6 +17373,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case 20:
@@ -17127,10 +17411,12 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         tag_column:
         case 'c':
+
           if (help_mode)
             break;
 
@@ -17201,6 +17487,7 @@ main(int argc, char *argv[])
               for (wi = first; wi <= last; wi++)
               {
                 col++;
+
                 if (col == cur_col && word_a[wi].is_selectable
                     && word_a[wi].tag_id == 0)
                 {
@@ -17247,6 +17534,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         start_stop_block_tag:
@@ -17267,8 +17555,10 @@ main(int argc, char *argv[])
 
             if (!win.col_mode)
               break;
+
             if (!toggles.taggable && !toggles.pinable)
               break;
+
             if (marked == -1)
               goto mark_word;
 
@@ -17357,6 +17647,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case 'C':
@@ -17383,6 +17674,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         tag_line:
@@ -17406,6 +17698,7 @@ main(int argc, char *argv[])
               if (marked >= 0)
               {
                 marked_line = line_nb_of_word_a[marked];
+
                 if (marked_line == line_nb_of_word_a[current])
                 {
                   if (marked <= current)
@@ -17431,6 +17724,7 @@ main(int argc, char *argv[])
               else
               {
                 first = first_word_in_line_a[line_nb_of_word_a[current]];
+
                 if (line_nb_of_word_a[current] == line_nb_of_word_a[count - 1])
                   last = count - 1;
                 else
@@ -17463,6 +17757,7 @@ main(int argc, char *argv[])
                     tagged = 1;
                   }
                 }
+
                 wi++;
               } while (wi <= last);
 
@@ -17489,6 +17784,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case 'R':
@@ -17513,6 +17809,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         mark_word:
@@ -17546,10 +17843,12 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         unmark_word:
         case 'M':
+
           if (help_mode)
             break;
 
@@ -17576,6 +17875,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         tag_to_mark:
@@ -17613,6 +17913,7 @@ main(int argc, char *argv[])
                     tagged = 1;
                   }
                 }
+
                 if (tagged)
                   win.next_tag_id++;
               }
@@ -17691,6 +17992,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         start_stop_zone_tag:
@@ -17715,6 +18017,7 @@ main(int argc, char *argv[])
                   + 1;
                 long mark_col =
                   marked - first_word_in_line_a[line_nb_of_word_a[marked]] + 1;
+
                 if (cur_col == mark_col)
                   goto tag_column;
                 else if (line_nb_of_word_a[current]
@@ -17732,6 +18035,7 @@ main(int argc, char *argv[])
                   goto tag_to_mark;
               }
             }
+
             nl = disp_lines(&win,
                             &toggles,
                             current,
@@ -17746,6 +18050,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case 'U':
@@ -17791,6 +18096,7 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         case '0':
@@ -17915,6 +18221,7 @@ main(int argc, char *argv[])
                   search_data.err           = 0;
                   search_data.fuzzy_err_pos = -1;
                 }
+
                 search_data.mb_len--;
 
                 /* Remove the last character in search_data.buf. */
@@ -17960,6 +18267,7 @@ main(int argc, char *argv[])
               else
               {
                 my_beep(&toggles);
+
                 if (search_data.err)
                 {
                   search_data.err           = 0;
@@ -18044,6 +18352,7 @@ main(int argc, char *argv[])
           if (help_mode)
           {
             help_timer = timers.help; /* Rearm the timer; */
+
             if (fst_disp_help_line > 0)
               fst_disp_help_line = 0;
             else
@@ -18082,9 +18391,11 @@ main(int argc, char *argv[])
           }
           else
             goto special_cmds_when_searching;
+
           break;
 
         kmouse:
+
           if (help_mode)
             break;
 
@@ -18107,6 +18418,7 @@ main(int argc, char *argv[])
             switch (mouse_proto)
             {
               case MOUSE1006:
+
                 if (sscanf((char *)buffer + 3,
                            "%d;%d;%d%c",
                            &iCb,
@@ -18129,6 +18441,7 @@ main(int argc, char *argv[])
                 break;
 
               case MOUSE1015:
+
                 if (sscanf((char *)buffer + 2,
                            "%d;%d;%d%c",
                            &iCb,
@@ -18151,6 +18464,7 @@ main(int argc, char *argv[])
                 break;
 
               case MOUSE1000:
+
                 if (sscanf((char *)buffer + 3, "%hhd%hhd%hhd", &cCb, &cCx, &cCy)
                     != 3)
                   goto ignore_mouse_event;
@@ -18218,6 +18532,7 @@ main(int argc, char *argv[])
               {
                 if (state == 16)
                   goto knp; /* PgDn. */
+
                 if (state == 0)
                   goto kd; /* down arrow. */
               }
@@ -18225,6 +18540,7 @@ main(int argc, char *argv[])
               {
                 if (state == 16)
                   goto kpp; /* PgUp. */
+
                 if (state == 0)
                   goto ku; /* up arrow. */
               }
@@ -18423,6 +18739,7 @@ main(int argc, char *argv[])
                                     clicked_line);
                         break;
                     }
+
                   nl = disp_lines(&win,
                                   &toggles,
                                   current,
@@ -18554,6 +18871,7 @@ main(int argc, char *argv[])
 
         special_cmds_when_searching:
         default:
+
           if (help_mode)
             break;
 
@@ -18734,6 +19052,7 @@ main(int argc, char *argv[])
 
                     node         = tst_search_list->tail;
                     sub_tst_data = (sub_tst_t *)(node->data);
+
                     if (sub_tst_data->count == 0)
                     {
                       my_beep(&toggles);
@@ -18768,6 +19087,7 @@ main(int argc, char *argv[])
                       sub_tst_data = (sub_tst_t *)(node->data);
 
                       rc = 0;
+
                       for (index = 0; index < sub_tst_data->count; index++)
                         rc += tst_fuzzy_traverse(sub_tst_data->array[index],
                                                  NULL,
@@ -18782,6 +19102,7 @@ main(int argc, char *argv[])
                         ll_delete(tst_search_list, tst_search_list->tail);
 
                         search_data.err = 1;
+
                         if (search_data.fuzzy_err_pos == -1)
                           search_data.fuzzy_err_pos = search_data.mb_len;
 
@@ -18797,6 +19118,7 @@ main(int argc, char *argv[])
                       my_beep(&toggles);
                   }
                 }
+
                 free(w);
 
                 /* Process this level to mark the word found as a matching */
@@ -18887,6 +19209,7 @@ main(int argc, char *argv[])
                   /* the sub tst array attached to the searched symbol. */
                   /* """""""""""""""""""""""""""""""""""""""""""""""""" */
                   l = mblen(w, MB_CUR_MAX);
+
                   if (l > 0)
                   {
                     memcpy(b, w, l);
@@ -18912,9 +19235,11 @@ main(int argc, char *argv[])
                   BUF_CLEAR(matching_words_da);
 
                   l = mblen(w + l, MB_CUR_MAX);
+
                   if (l > 0)
                   {
                     memcpy(b, w + l, l);
+
                     for (index = 0; index < sub_tst_data->count; index++)
                       tst_prefix_search(sub_tst_data->array[index],
                                         b,

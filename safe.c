@@ -112,10 +112,12 @@ puts_fd_safe(const char *s, int fd)
   while (remaining != 0)
   {
     count = remaining;
+
     if (count > SIZE_MAX)
       count = SIZE_MAX;
 
     res = write_safe(fd, s, count);
+
     if (res == -1)
       return -1;
 
